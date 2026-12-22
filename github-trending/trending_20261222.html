@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Trending · 2026年12月22日</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  background:#f6f8fa;color:#1f2328;font-size:15px;min-height:100vh;
+}
+
+/* ── 顶栏 ── */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 24px;background:#fff;
+  border-bottom:1px solid #d0d7de;
+  position:sticky;top:0;z-index:99;
+}
+.nav-home{
+  color:#0969da;font-size:13px;text-decoration:none;font-weight:500;
+  padding:5px 12px;border-radius:6px;border:1px solid #d0d7de;
+  background:#fff;transition:background .15s,border-color .15s;
+}
+.nav-home:hover{background:#f3f4f6;border-color:#0969da;}
+.nav-date{font-size:12px;color:#656d76;}
+
+/* ── 页头 ── */
+.hd{
+  background:#fff;border-bottom:1px solid #d0d7de;
+  padding:40px 24px 30px;text-align:center;
+}
+.hd-title{
+  font-size:28px;font-weight:700;color:#1f2328;letter-spacing:.5px;
+}
+.hd-title em{font-style:normal;color:#0969da;}
+.hd-sub{margin-top:6px;font-size:12px;color:#656d76;letter-spacing:1.5px;}
+.hd-chip{
+  display:inline-block;margin-top:14px;
+  padding:4px 16px;border-radius:20px;
+  background:#ddf4ff;border:1px solid #54aeff;
+  color:#0969da;font-size:12px;font-weight:500;
+}
+.author{margin-top:10px;font-size:11px;color:#c6c6c6;letter-spacing:1px;}
+
+/* ── 搜索 ── */
+.search-wrap{max-width:760px;margin:20px auto 0;padding:0 20px;}
+.search{
+  width:100%;padding:9px 16px;
+  background:#fff;border:1px solid #d0d7de;border-radius:6px;
+  color:#1f2328;font-size:14px;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.search::placeholder{color:#9ba1aa;}
+.search:focus{border-color:#0969da;box-shadow:0 0 0 3px rgba(9,105,218,0.08);}
+
+/* ── 标签页 ── */
+.tabs-wrap{max-width:760px;margin:16px auto 0;padding:0 20px;}
+.tabs{
+  display:flex;gap:0;
+  border-bottom:2px solid #d0d7de;
+}
+.tab-btn{
+  padding:9px 24px;font-size:14px;font-weight:500;
+  background:transparent;border:none;cursor:pointer;
+  color:#656d76;border-bottom:2px solid transparent;margin-bottom:-2px;
+  transition:color .15s,border-color .15s;white-space:nowrap;
+}
+.tab-btn.active{color:#1f2328;border-bottom-color:#0969da;}
+.tab-btn:hover:not(.active){color:#1f2328;}
+
+/* ── 列表区 ── */
+.main{max-width:760px;margin:12px auto 0;padding:0 20px 60px;}
+.list-meta{
+  font-size:12px;color:#9ba1aa;margin-bottom:10px;
+  display:flex;justify-content:space-between;
+}
+
+/* ── 卡片 ── */
+.card{
+  display:flex;align-items:stretch;gap:0;
+  background:#fff;border:1px solid #d0d7de;border-radius:8px;
+  margin-bottom:8px;overflow:hidden;
+  transition:box-shadow .15s,border-color .15s;
+}
+.card:hover{
+  border-color:#0969da;
+  box-shadow:0 1px 6px rgba(9,105,218,0.12);
+}
+.card.hidden{display:none;}
+
+/* 序号竖条 */
+.rank-col{
+  flex-shrink:0;width:48px;
+  display:flex;align-items:center;justify-content:center;
+  background:#f6f8fa;border-right:1px solid #d0d7de;
+}
+.rank-num{
+  font-size:16px;font-weight:700;color:#b0b8c2;
+  font-variant-numeric:tabular-nums;
+}
+
+/* 内容区 */
+.card-body{flex:1;min-width:0;padding:15px 18px;}
+
+.repo-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;}
+.repo-name{
+  font-size:15px;font-weight:600;text-decoration:none;color:#1f2328;
+  transition:color .15s;
+}
+.repo-name:hover{color:#0969da;}
+.repo-author{color:#656d76;font-weight:400;}
+.repo-sep{color:#c6c6c6;}
+.repo-title{color:#0969da;}
+
+.badge-today{
+  font-size:11px;font-weight:600;white-space:nowrap;
+  padding:2px 8px;border-radius:12px;
+  background:#fff8c5;border:1px solid #d4a72c;color:#9a6700;
+}
+
+.desc-en{font-size:13px;color:#656d76;line-height:1.65;margin-bottom:3px;}
+.desc-zh{font-size:13px;color:#1f2328;line-height:1.65;margin-bottom:10px;}
+.no-desc{color:#c6c6c6;font-style:italic;}
+
+/* 操作行 */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;}
+.btn{
+  padding:4px 12px;border-radius:6px;font-size:12px;font-weight:500;
+  text-decoration:none;border:1px solid;transition:all .15s;white-space:nowrap;
+}
+.btn-gh{background:#fff;color:#0969da;border-color:#0969da;}
+.btn-gh:hover{background:#0969da;color:#fff;}
+.btn-readme{background:#fff;color:#1a7f37;border-color:#1a7f37;}
+.btn-readme:hover{background:#1a7f37;color:#fff;}
+.btn-issues{background:#fff;color:#9a6700;border-color:#bf8700;}
+.btn-issues:hover{background:#9a6700;color:#fff;}
+.stat-sep{flex:1;}
+.stat-item{font-size:12px;color:#656d76;}
+.lang-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#656d76;}
+.lang-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;display:inline-block;}
+.readme-preview{
+  margin:10px 0 6px;padding:10px 14px;
+  background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;
+}
+.readme-label{
+  display:inline-block;font-size:10px;font-weight:600;letter-spacing:.5px;
+  color:#9ba1aa;text-transform:uppercase;margin-bottom:5px;
+}
+.readme-text{font-size:13px;color:#1f2328;line-height:1.7;}
+.topics{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0;}
+.topic-tag{
+  font-size:11px;padding:2px 9px;border-radius:12px;
+  background:#ddf4ff;color:#0969da;text-decoration:none;
+  border:1px solid #54aeff4d;transition:background .15s;
+}
+.topic-tag:hover{background:#b6e3ff;}
+
+.no-result{text-align:center;padding:60px 20px;color:#9ba1aa;font-size:14px;display:none;}
+
+@media(max-width:600px){
+  .hd-title{font-size:22px;}
+  .nav{padding:10px 14px;}
+  .tab-btn{padding:8px 16px;font-size:13px;}
+  .rank-col{width:36px;}
+  .rank-num{font-size:13px;}
+  .card-body{padding:12px 13px;}
+  .repo-name{font-size:14px;}
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <a href="../trending/" class="nav-home">← 返回归档</a>
+  <span class="nav-date">2026年12月22日 · 周二</span>
+</div>
+
+<div class="hd">
+  <div class="hd-title">GitHub <em>Trending</em></div>
+  <div class="hd-sub">MOST POPULAR OPEN SOURCE PROJECTS</div>
+  <div class="hd-chip">Top 20 · 2026年12月22日</div>
+  <div class="author">curated by binbinyang</div>
+</div>
+
+<div class="search-wrap">
+  <input class="search" type="text" placeholder="⌕  搜索项目名称或描述…" oninput="onSearch(this.value)">
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" data-period="daily"   onclick="switchTab('daily')">日榜</button>
+    <button class="tab-btn"        data-period="weekly"  onclick="switchTab('weekly')">周榜</button>
+    <button class="tab-btn"        data-period="monthly" onclick="switchTab('monthly')">月榜</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="list-meta">
+    <span id="cnt">共 20 个项目</span>
+    <span id="period-label">今日热榜</span>
+  </div>
+
+  <div id="panel-daily"   class="panel"><div class="card">
+  <div class="rank-col"><span class="rank-num">01</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/NVIDIA/NOCA" target="_blank">
+        <span class="repo-author">NVIDIA</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">NOCA</span>
+      </a>
+      <span class="badge-today">▲ 2.5k stars today</span>
+    </div>
+    <p class="desc-en">NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Run AI agents across multiple desktops from one terminal. **NOCA** is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals. Use it to run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approvals, recorded actions and outcomes. NOCA provides the agent and tools to configure, run, and inspect experiments. NVIDIA OpenShell provides the sandbox the agent runs in, with runtime controls for filesystem and network access. The target machine is separate from the agent sandbox; its controllers act through the target user's session.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/NVIDIA/NOCA" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/NVIDIA/NOCA/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/NVIDIA/NOCA/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 8.3k</span>
+      <span class="stat-item">⑂ 746</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">02</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/google/GNM" target="_blank">
+        <span class="repo-author">google</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">GNM</span>
+      </a>
+      <span class="badge-today">▲ 2.3k stars today</span>
+    </div>
+    <p class="desc-en">An open ecosystem of parametric human models and perception stacks, starting with GNM Head.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">GNM: Generative aNthropometric Model and Ecosystem Welcome to the **GNM Ecosystem** repository. GNM - pronounced as genome (/ˈdʒiː.noʊm/) in reference to the human genome - strives to be the most accurate and complete 3D parametric human model. 3D Morphable Models (3DMMs) are widely used across computer vision, computer graphics, and generative AI for representing human geometry and appearance. GNM introduces a state-of-the-art family of parametric statistical human models and its associated perception stack. Our roadmap includes releasing a comprehensive suite of statistical models complemented by perception and analysis technology.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/google/GNM" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/google/GNM/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/google/GNM/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 8.1k</span>
+      <span class="stat-item">⑂ 726</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">03</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/deepseek-ai/3FS" target="_blank">
+        <span class="repo-author">deepseek-ai</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">3FS</span>
+      </a>
+      <span class="badge-today">▲ 568 stars today</span>
+    </div>
+    <p class="desc-en">A high-performance distributed file system designed to address the challenges of AI training and inference workloads.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">&gt; Compared with , this branch adds **erasure coding (EC)** support and a dedicated **KVCache client**. Whereas KVCache was previously stored as regular files, the new client accesses the storage service directly via its chunk API. The Fire-Flyer File System (3FS) is a high-performance distributed file system designed to address the challenges of AI training and inference workloads. It leverages modern SSDs and RDMA networks to provide a shared storage layer that simplifies development of distributed applications. Key features and benefits of 3FS include: - **Disaggregated Architecture**: Combines the throughput of thousands of SSDs and the network bandwidth of hundreds of storage nodes, enabling applications to access storage resources in a locality-oblivious manner.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/deepseek-ai/3FS" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/deepseek-ai/3FS/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/deepseek-ai/3FS/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 12.1k</span>
+      <span class="stat-item">⑂ 1.3k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#f34b7d"></span><span class="lang-name">C++</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">04</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/kalil0321/reverse-api-engineer" target="_blank">
+        <span class="repo-author">kalil0321</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">reverse-api-engineer</span>
+      </a>
+      <span class="badge-today">▲ 457 stars today</span>
+    </div>
+    <p class="desc-en">Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">&gt; **Turn websites into APIs.** Browse (or let an agent browse), and get a clean, typed client for the endpoints the site actually uses. 1. You give it a website and a goal (&quot;fetch all Apple jobs&quot;). 2. A browser visits the site, either driven by you or by an AI agent. 3. Network traffic is captured to a HAR file. 4. Your configured model reads the traffic and writes a working API client in Python, JavaScript, TypeScript, Go, Java, C#, PHP, Ruby, C, or PowerShell. No more manually opening DevTools, copying cURL commands, and gluing together a client. Watch RAE Desktop turn an Airbnb search into a Python client that returns 18 New York City stays with prices and ratings.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/kalil0321/reverse-api-engineer/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/kalil0321/reverse-api-engineer/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 7.6k</span>
+      <span class="stat-item">⑂ 772</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">05</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/google/skills" target="_blank">
+        <span class="repo-author">google</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">skills</span>
+      </a>
+      <span class="badge-today">▲ 109 stars today</span>
+    </div>
+    <p class="desc-en">Agent Skills for Google products and technologies</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">This repository contains Agent Skills for Google products and technologies, including Google Cloud. When prompted, select specific skills or all skills, the target agents to configure, and the installation scope (project or global). If is not available in your environment, install To update previously installed skills to the latest versions, run the following This command gives you an option to also remove obsolete skills. - **Getting started with Google Cloud** - **Authenticating and Authorizing to Google Cloud (IAM)** - **Google Cloud Recipe: Foundation Builder** - **Onboarding to Google Cloud** - **Multi-product solution skills** - **Google Cloud solution-architecture workflow** - **Agent Gateway multi-agent security** - **Agentic analytics across cloud providers and data types** - **Bo</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/google/skills" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/google/skills/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/google/skills/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 26.7k</span>
+      <span class="stat-item">⑂ 2.2k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">06</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/HKUDS/Vibe-Trading" target="_blank">
+        <span class="repo-author">HKUDS</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">Vibe-Trading</span>
+      </a>
+      <span class="badge-today">▲ 829 stars today</span>
+    </div>
+    <p class="desc-en">&quot;Vibe-Trading: Your Personal Trading Agent&quot;</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">English | 中文 | 日本語 | 한국어 | العربية | Español | Bahasa Indonesia Vibe-Trading: Your Personal Trading Agent One Command to Empower Your Agent with Comprehensive Trading Capabilities 📄 Read the Technical Report &amp;nbsp; GitHub topic rankings by stars · Nov 4, 2026 #3 Algorithmic Trading &amp;nbsp;·&amp;nbsp; Shadow Account &amp;nbsp;&amp;middot;&amp;nbsp; Quick Start &amp;nbsp;&amp;middot;&amp;nbsp; 🎮 What if you ran the central bank? Set interest rates, fight inflation, and avoid a recession in Twelve Months at the Bank , built with Game-Anything . - **2026-12-22** 🧭 **Follow a backtest in chat and jump straight to the results.** Chat highlights each stage as the engine checks your configuration, runs the simulation and collects results. Stage labels are available in all 11 languages.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/HKUDS/Vibe-Trading" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/HKUDS/Vibe-Trading/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/HKUDS/Vibe-Trading/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 42.3k</span>
+      <span class="stat-item">⑂ 6.7k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">07</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/NVIDIA/garak" target="_blank">
+        <span class="repo-author">NVIDIA</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">garak</span>
+      </a>
+      <span class="badge-today">▲ 1.0k stars today</span>
+    </div>
+    <p class="desc-en">the LLM vulnerability scanner</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">garak, LLM vulnerability scanner *Generative AI Red-teaming &amp; Assessment Kit* checks if an LLM-backed application can be made to fail in a way we don't want. It has more than 190 probes and growing, covering hallucination, data leakage, prompt injection, misinformation, toxicity generation, jailbreaks, and many other weaknesses. If you know or / Metasploit Framework, garak does somewhat similar things. works with anything from a bare model to a full application with guardrails and tools around it. It combines static, dynamic, and adaptive probes. 's a free tool. We love developing it and are always interested in adding functionality to support applications.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/NVIDIA/garak" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/NVIDIA/garak/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/NVIDIA/garak/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 12.5k</span>
+      <span class="stat-item">⑂ 1.9k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">08</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/google-research/harness2" target="_blank">
+        <span class="repo-author">google-research</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">harness2</span>
+      </a>
+      <span class="badge-today">▲ 516 stars today</span>
+    </div>
+    <p class="desc-en"><span class="no-desc">暂无描述</span></p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Recursive Agent Harnessing for an Open World A **harness** is the system around a model that enables it to act as an agent: prompts, tools, memory, skills, orchestration, and more. **Harnessing** is the process of optimizing that system. Harness² is a plug-and-play framework for **recursive agent harnessing** in an open world, where agents encounter tasks unseen during harness design. It connects two levels of recursion while keeping model weights fixed: * **Task-level recursion** refines the execution harness for the current task through a contrastive **Propose–Probe–Compose** step: propose edits, probe their effects on the same task, and compose a refined harness from behavioral contrasts between executions, without ground-truth feedback.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/google-research/harness2" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/google-research/harness2/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/google-research/harness2/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 32.2k</span>
+      <span class="stat-item">⑂ 3.2k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">09</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/alibaba/open-code-review" target="_blank">
+        <span class="repo-author">alibaba</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">open-code-review</span>
+      </a>
+      <span class="badge-today">▲ 55 stars today</span>
+    </div>
+    <p class="desc-en">Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI &amp;amp; Anthropic compatible.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">English | 简体中文 | 日本語 | 한국어 | Русский | Türkçe | Français | Tiếng Việt | Bahasa Indonesia | Português (Brasil) Open Code Review is an AI-powered code review CLI tool. It originated as Alibaba Group's internal official AI code review assistant — over the past two years, it has served tens of thousands of developers and identified millions of code defects. After thorough validation at massive scale, we incubated it into an open source project for the community. Simply configure a model endpoint to get started. It reads Git diffs, sends changed files to a configurable LLM via an agent with tool-use capabilities, and generates structured review comments with line-level precision.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/alibaba/open-code-review" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/alibaba/open-code-review/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/alibaba/open-code-review/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 59.9k</span>
+      <span class="stat-item">⑂ 4.7k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#00ADD8"></span><span class="lang-name">Go</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">10</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/openhackai/OpenHack" target="_blank">
+        <span class="repo-author">openhackai</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">OpenHack</span>
+      </a>
+      <span class="badge-today">▲ 1.1k stars today</span>
+    </div>
+    <p class="desc-en">The #1 Open Source Pentest Harness</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">OpenHack is a local AI security scanner. It reviews source code, and it pentests running web apps you are authorized to test. Pick a project or a target, connect your AI provider, and review findings in a browser dashboard or your terminal. - **Source scans** map your codebase, assign focused source reviews, challenge each candidate finding, and judge the evidence. A confirmed finding comes with a proof of concept to run yourself. - **Pentests** test a running web app from the outside in a Docker sandbox, have each finding reproduced by a separate agent, and write and run a proof of concept. See Pentests and the benchmarks. Scan history, findings, notes, and configuration stay in your local workspace. No account is needed.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/openhackai/OpenHack" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/openhackai/OpenHack/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/openhackai/OpenHack/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 4.8k</span>
+      <span class="stat-item">⑂ 753</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">11</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/MengTo/Skills" target="_blank">
+        <span class="repo-author">MengTo</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">Skills</span>
+      </a>
+      <span class="badge-today">▲ 918 stars today</span>
+    </div>
+    <p class="desc-en">Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">These are the skills I open sourced from my landing pages, games and films. Give a linked to Codex, Claude Code or Cursor with the page or scene you want to build. At DesignCode, I teach courses on using AI tools to build apps and games. | Try the page | How I made it | Open-source skills | | Exuvia | I used GPT-6.2 Astra on Extra High to code a 3D robot that follows the cursor and scans the interface. Rain collects on the glass buttons and drips off. | Project Scan UI · Rain on Controls | | Folvra | I designed the ledger with Seedream 5.0 Pro, then used Seedream 5.5 for transparent PNG layers. The layers let me animate the drawings and reveal their ink on hover.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/MengTo/Skills" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/MengTo/Skills/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/MengTo/Skills/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 13.1k</span>
+      <span class="stat-item">⑂ 1.4k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#e34c26"></span><span class="lang-name">HTML</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">12</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/1jehuang/jcode" target="_blank">
+        <span class="repo-author">1jehuang</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">jcode</span>
+      </a>
+      <span class="badge-today">▲ 336 stars today</span>
+    </div>
+    <p class="desc-en">High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">High-performance coding agents. Run agents in parallel with one shared background process. jcode performance demonstration (1x speed) **Windows:** Open PowerShell (not Git Bash) and run: The installer picks x64 or ARM64 automatically. You can use your existing terminal. See Windows setup and troubleshooting if is not found. Want to switch to prereleases (Linux x86_64) and live-update running sessions? Run: Already on a recent build? You can also run (or inside jcode), and switch back anytime with (or ). See Update channels and Linux self-dev prereleases. **Video input:** Drop a clip into the terminal or run . GPT-6.3 Astra with an OpenAI API key can request frames and audio. A ChatGPT/Codex sign-in gets timestamped frames **without audio**.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/1jehuang/jcode" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/1jehuang/jcode/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/1jehuang/jcode/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 23.7k</span>
+      <span class="stat-item">⑂ 2.8k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#dea584"></span><span class="lang-name">Rust</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">13</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/twbs/bootstrap" target="_blank">
+        <span class="repo-author">twbs</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">bootstrap</span>
+      </a>
+      <span class="badge-today">▲ 16 stars today</span>
+    </div>
+    <p class="desc-en">The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Sleek, intuitive, and powerful front-end framework for faster and easier web development. Our default branch is for development of our Bootstrap 6 release. Head to the branch to view the readme, documentation, and source code for Bootstrap 5. Several quick start options are available: - Install with NuGet: CSS: Sass: Read the Getting started page for information on the framework contents, templates, examples, and more. Within the download you’ll find the following directories and files, logically grouping common assets and providing both compiled and minified variations. We provide compiled CSS and JS (), as well as compiled and minified CSS and JS (). Source maps () are available for use with certain browsers' developer tools.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/twbs/bootstrap" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/twbs/bootstrap/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/twbs/bootstrap/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 175.3k</span>
+      <span class="stat-item">⑂ 78.6k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#f1e05a"></span><span class="lang-name">JavaScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">14</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank">
+        <span class="repo-author">nextlevelbuilder</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">ui-ux-pro-max-skill</span>
+      </a>
+      <span class="badge-today">▲ 415 stars today</span>
+    </div>
+    <p class="desc-en">An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">An AI skill that provides design intelligence for building professional UI/UX across multiple platforms and frameworks. If you find this useful, consider supporting the project: NextLevelBuilder.io | GoClaw.sh | AgentKit.best | TOSE.sh Turn an idea into a 3D scene worth exploring. Visual inspiration, not a benchmark. An author-supplied project recorded before this skill existed; its UI contains Vietnamese. Historical footage, not an English demo or a runtime test of the skill — see media provenance . Intelligent Design System Generation The flagship feature of v2.0 is the **Design System Generator** - an AI-powered reasoning engine that analyzes your project requirements and generates a complete, tailored design system in seconds.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 167.1k</span>
+      <span class="stat-item">⑂ 17.5k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">15</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/fastrepl/anarlog" target="_blank">
+        <span class="repo-author">fastrepl</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">anarlog</span>
+      </a>
+      <span class="badge-today">▲ 803 stars today</span>
+    </div>
+    <p class="desc-en">Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK &amp;amp; native Rust/GPUI alternative to Granola.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">The local-first, open-source AI notepad for meetings. anarlog is an open-source alternative to Granola. It takes notes in your meetings without sending a bot to join the call: it listens to your device audio, can transcribe on your machine, and keeps your notes in a local SQLite database. Windows and Linux builds (beta) and the macOS DMG are on anarlog.so/download. Every option is under Install. | Platform | How to install | Status | | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------ | | macOS 15 or later (Apple Silicon or Intel) | , or the DMG from anarlog.so/download | | | Linux: Debian, Ubuntu | Signed APT repository, commands below | Beta | | Linux</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/fastrepl/anarlog" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/fastrepl/anarlog/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/fastrepl/anarlog/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 13.1k</span>
+      <span class="stat-item">⑂ 1.0k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#dea584"></span><span class="lang-name">Rust</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">16</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/earendil-works/pi" target="_blank">
+        <span class="repo-author">earendil-works</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">pi</span>
+      </a>
+      <span class="badge-today">▲ 310 stars today</span>
+    </div>
+    <p class="desc-en">AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">&gt; New issues and PRs from new contributors are auto-closed by default. Maintainers review auto-closed issues daily. See CONTRIBUTING.md. Pi is a minimal, extensible agent harness that you can make your own. Adapt Pi to your workflows, not the other way around. Customize Pi with extensions, skills, prompt templates, and themes. Bundle them as Pi packages and share via npm or git. Pi ships with powerful defaults but skips features like sub-agents and plan mode. Ask Pi to build what you want, or install a package that does it your way. Use Pi interactively, automate it in print or JSON mode, control it over RPC, or build apps with the Pi TypeScript SDK. See OpenClaw for a real-world integration. Install the command-line interface: The installer pins all dependencies and updates Pi with .</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/earendil-works/pi" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/earendil-works/pi/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/earendil-works/pi/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 128.5k</span>
+      <span class="stat-item">⑂ 16.7k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">17</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/Jakubantalik/transitions.dev" target="_blank">
+        <span class="repo-author">Jakubantalik</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">transitions.dev</span>
+      </a>
+      <span class="badge-today">▲ 110 stars today</span>
+    </div>
+    <p class="desc-en">UI motion agent, a library of 43+ crafted transitions, a skill that fits your workflow.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Transitions.dev is an interactive collection of reusable CSS transitions. Each card on the index page demonstrates a different interaction pattern and ships a copy-ready, portable CSS snippet for each. Live site: https://transitions.dev/ | 1 | **Card resize** | Smooth card resize transition. | | 2 | **Number pop-in** | Digit flip with blur and stagger. | | 3 | **Notification badge** | Diagonal slide with spring pop-in. | | 4 | **Text states swap** | Text swap transition with blur. | | 5 | **Menu dropdown** | Origin-aware open / close transition. | | 6 | **Modal open / close** | Modal transition with scale. | | 7 | **Panel reveal** | Panel open / close transition. | | 8 | **Page side-by-side** | Forward / back page transition. | | 9 | **Icon swap** | Scale and blur icon swap.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/Jakubantalik/transitions.dev" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/Jakubantalik/transitions.dev/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/Jakubantalik/transitions.dev/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 7.4k</span>
+      <span class="stat-item">⑂ 354</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#e34c26"></span><span class="lang-name">HTML</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">18</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/vitejs/vite" target="_blank">
+        <span class="repo-author">vitejs</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">vite</span>
+      </a>
+      <span class="badge-today">▲ 32 stars today</span>
+    </div>
+    <p class="desc-en">Next generation frontend tooling. It's fast!</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">&gt; Next Generation Frontend Tooling Vite (French word for &quot;quick&quot;, pronounced , like &quot;veet&quot;) is a build tool that aims to provide a faster and leaner development experience for modern web projects. It consists of two major parts: - A dev server that provides rich feature enhancements over native ES modules, for example extremely fast Hot Module Replacement (HMR). - A build command that bundles your code with Rolldown, pre-configured to output highly optimized static assets for production. In addition, Vite is highly extensible via its Plugin API and JavaScript API with full typing support.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/vitejs/vite" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/vitejs/vite/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/vitejs/vite/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 84.7k</span>
+      <span class="stat-item">⑂ 9.3k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">19</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/Leonxlnx/cinetic" target="_blank">
+        <span class="repo-author">Leonxlnx</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">cinetic</span>
+      </a>
+      <span class="badge-today">▲ 1.9k stars today</span>
+    </div>
+    <p class="desc-en">Cinematic launch films and motion design from code, directed by your coding agent.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Watch with sound · 60 seconds · 1080p60 · **Cinetic v3** is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film **and the code to change it**. This one-minute showcase was made with Studio. The clips are examples of films you can make. Choose one installation method. For the standalone skill, run this in your terminal. Or copy into your agent’s skills directory. The v3 download contains the same folder as a ZIP and a file. Pick one. Keep the folder name and contents intact. Both plugins include Studio and the Cinetic 2 Remotion kit. For new films, ask your agent to use Cinetic Studio.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/Leonxlnx/cinetic" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/Leonxlnx/cinetic/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/Leonxlnx/cinetic/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 10.3k</span>
+      <span class="stat-item">⑂ 640</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">20</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/hacksider/Deep-Live-Cam" target="_blank">
+        <span class="repo-author">hacksider</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">Deep-Live-Cam</span>
+      </a>
+      <span class="badge-today">▲ 412 stars today</span>
+    </div>
+    <p class="desc-en">real time face swap and one-click video deepfake with only a single image</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Real-time face swap and video deepfake with a single click and only a single image. This deepfake software is designed to be a productive tool for the AI-generated media industry. It can assist artists in animating custom characters, creating engaging content, and even using models for clothing design. We are aware of the potential for unethical applications and are committed to preventative measures. A built-in check prevents the program from processing inappropriate media (nudity, graphic content, sensitive material like war footage, etc.). We will continue to develop this project responsibly, adhering to the law and ethics. We may shut down the project or add watermarks if legally required. - Ethical Use: Users are expected to use this software responsibly and legally.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/hacksider/Deep-Live-Cam" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/hacksider/Deep-Live-Cam/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/hacksider/Deep-Live-Cam/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 100.5k</span>
+      <span class="stat-item">⑂ 14.7k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div></div>
+  <div id="panel-weekly"  class="panel" style="display:none"><div class="card">
+  <div class="rank-col"><span class="rank-num">01</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/Leonxlnx/cinetic" target="_blank">
+        <span class="repo-author">Leonxlnx</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">cinetic</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Cinematic launch films and motion design from code, directed by your coding agent.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Watch with sound · 60 seconds · 1080p60 · **Cinetic v3** is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film **and the code to change it**. This one-minute showcase was made with Studio. The clips are examples of films you can make. Choose one installation method. For the standalone skill, run this in your terminal. Or copy into your agent’s skills directory. The v3 download contains the same folder as a ZIP and a file. Pick one. Keep the folder name and contents intact. Both plugins include Studio and the Cinetic 2 Remotion kit. For new films, ask your agent to use Cinetic Studio.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/Leonxlnx/cinetic" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/Leonxlnx/cinetic/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/Leonxlnx/cinetic/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 10.3k</span>
+      <span class="stat-item">⑂ 640</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">02</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/openai/plugins" target="_blank">
+        <span class="repo-author">openai</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">plugins</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">OpenAI Plugins</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">This repository contains a curated collection of Codex plugin examples. Each plugin lives under with a required manifest and optional companion surfaces such as , , and other supporting files. The default marketplace lives at and points at the standard directory. API key login users have a separate Highlighted richer examples in this repo include: - for , Code to Canvas, Code Connect, and design system rules - for planning, research, meetings, and knowledge capture - for SwiftUI implementation, refactors, performance, and debugging - for macOS SwiftUI/AppKit workflows, build/run/debug loops, and packaging guidance - for deployment, UI, payments, and database workflows - for Expo and React Native apps, SDK upgrades, EAS workflows, and Codex Run actions - , , and for additional public skill-</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/openai/plugins" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/openai/plugins/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/openai/plugins/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 12.8k</span>
+      <span class="stat-item">⑂ 1.5k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#f1e05a"></span><span class="lang-name">JavaScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">03</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank">
+        <span class="repo-author">shanraisshan</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">claude-code-best-practice</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">from vibe coding to agentic engineering - practice makes claude perfect</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">from vibe coding to agentic engineering - practice makes claude perfect = Agents · = Commands · = Skills Boris Cherny on X ( tweet 1 · tweet 2 · tweet 3 ) &gt; Visit the **How to Use** section to take full advantage of this repo. | Feature | Location | Description | |---------|----------|-------------| | **Subagents** | | [](best-practice/claude-subagents.md) [](implementation/claude-subagents-implementation.md) | | **Commands** | | [](best-practice/claude-commands.md) [](implementation/claude-commands-implementation.md) | | **Skills** | | [](best-practice/claude-skills.md) [](implementation/claude-skills-implementation.md) Official Skills · Skills for Mono-repos | | **Workflows** | | [](orchestration-workflow/orchestration-workflow.md) | | **Hooks** | | [](https://github.com/shanraisshan/cla</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/shanraisshan/claude-code-best-practice/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/shanraisshan/claude-code-best-practice/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 75.1k</span>
+      <span class="stat-item">⑂ 7.3k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#e34c26"></span><span class="lang-name">HTML</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">04</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/BitterSecurity/Decepticon" target="_blank">
+        <span class="repo-author">BitterSecurity</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">Decepticon</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Autonomous Hacking Agent for Red Team</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Decepticon — Autonomous Red Team Agent &gt; **What you can install:** The latest final OSS release provides the terminal CLI and its Docker Compose stack. The Rust runtime is an opt-in source preview. The desktop app is not released, and there is no mobile app. Neither is part of the current OSS installer. &quot;Another AI hacker? Let us guess — it runs nmap and writes a report.&quot; Product priority, in order. A later item does not ship ahead of an earlier one. Status is the public source state, not a release date. 1. **Port Decepticon to Rust.** In progress. The installable release is still the Python CLI and Compose stack. The Rust runtime is an opt-in source preview. 2. **Migrate the agent runtime to Quantum Agent.** The same cutover as the Rust port, not a second rewrite.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/BitterSecurity/Decepticon" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/BitterSecurity/Decepticon/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/BitterSecurity/Decepticon/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 22.5k</span>
+      <span class="stat-item">⑂ 3.8k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">05</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/deepseek-ai/3FS" target="_blank">
+        <span class="repo-author">deepseek-ai</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">3FS</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">A high-performance distributed file system designed to address the challenges of AI training and inference workloads.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">&gt; Compared with , this branch adds **erasure coding (EC)** support and a dedicated **KVCache client**. Whereas KVCache was previously stored as regular files, the new client accesses the storage service directly via its chunk API. The Fire-Flyer File System (3FS) is a high-performance distributed file system designed to address the challenges of AI training and inference workloads. It leverages modern SSDs and RDMA networks to provide a shared storage layer that simplifies development of distributed applications. Key features and benefits of 3FS include: - **Disaggregated Architecture**: Combines the throughput of thousands of SSDs and the network bandwidth of hundreds of storage nodes, enabling applications to access storage resources in a locality-oblivious manner.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/deepseek-ai/3FS" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/deepseek-ai/3FS/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/deepseek-ai/3FS/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 12.1k</span>
+      <span class="stat-item">⑂ 1.3k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#f34b7d"></span><span class="lang-name">C++</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">06</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/danieldaeschle/rusty-teams" target="_blank">
+        <span class="repo-author">danieldaeschle</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">rusty-teams</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">A fast, native Microsoft Teams chat client.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">**A native Microsoft Teams client, written in Rust. Runs on Windows, Linux and macOS. Just sign in.** Install · Features · How it works · Roadmap · Discord &gt; Unofficial, not affiliated with Microsoft. It uses the same web APIs as the Teams web app, which can change at any time. On Windows, run the installer from Releases. Then sign in with your work account: nothing to register, so it works in company tenants too. &gt; The macOS app is not notarized yet (#876), so macOS blocks the first start. Allow it under System Settings &gt; Privacy &amp; Security &gt; Open Anyway. A nightly updates to newer nightlies and then to the next release. Homebrew installs update with .</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/danieldaeschle/rusty-teams" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/danieldaeschle/rusty-teams/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/danieldaeschle/rusty-teams/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 3.8k</span>
+      <span class="stat-item">⑂ 408</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#dea584"></span><span class="lang-name">Rust</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">07</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/Ray-lea/Argus" target="_blank">
+        <span class="repo-author">Ray-lea</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">Argus</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组件构建界面，图表曲线随屏幕刷新率连续流动。项目名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。 | 页面切换与排序 | 28–52 ms | 127–871 ms | | 资源占用的历史 | 默认保留 30 天，可回看任一时刻最忙的进程 | 性能页曲线显示最近 60 秒 | | 硬件读数 | CPU 温度（需开启内核传感器）与功耗、磁盘健康与 SMART 属性 | 不显示 CPU 温度与磁盘健康 | | 排查 | 文件占用、端口与连接、资源泄漏提示 | 无；连接与文件句柄需借助资源监视器 | 表中耗时为空闲电脑上从单击（冷启动从启动程序）到窗口完整显示目标画面的中位数。电脑繁忙时差距更大：系统任务管理器排序要等 2.5 秒，Argus 仍在 100 ms 以内。完整对比与测量条件见与系统任务管理器对比。 进程 ：按应用、进程树、列表或分布查看，支持搜索、排序与结束进程树；可多选批量结束或调整优先级与 CPU 核心，支持进程检查（句柄、模块、线程），并在名称旁标出 32 位、未签名、未响应与疑似资源泄漏的程序。 性能 ：CPU 每核心、频率、温度与功耗，网络速率，以及内存、磁盘（SMART）与显卡详情 历史回溯 ：选择时间范围后单击曲线上的任意时刻，查看当时最忙的进程 右键调整 ：设置优先级、开启效率模式，或添加规则在每次启动时应用 AI 访问 ：本机的 AI 客户端可通过 MCP 只读查询进程、性能、历史记录、服务与启动项，默认关闭（ 使用说明 ） 服务与启动项 启停、删除服务，修改启动类型；启用、禁用或删除启动项。启动页包含非系统计划任务，可按位置筛选。</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/Ray-lea/Argus" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/Ray-lea/Argus/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/Ray-lea/Argus/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 32.7k</span>
+      <span class="stat-item">⑂ 1.1k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#dea584"></span><span class="lang-name">Rust</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">08</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/google-gemini/gemini-skills" target="_blank">
+        <span class="repo-author">google-gemini</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">gemini-skills</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Skills for the Gemini API, SDK and model/agent interactions</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">A library of skills for the Gemini API, SDK and model interactions. LLMs have fixed knowledge, being trained at a specific point in time. Software dev is fast paced and changes often, where new libraries are launched every day and best practices evolve quickly. This leaves a knowledge gap that language models can't solve on their own. For example, models don't know about themselves when they're trained, and they aren't necessarily aware of subtle changes in best practices (like thought Skills are a lightweight technique for adding relevant context to your agents. This repo contains skills related to building apps powered by the Gemini API.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/google-gemini/gemini-skills" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/google-gemini/gemini-skills/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/google-gemini/gemini-skills/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 7.7k</span>
+      <span class="stat-item">⑂ 768</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">09</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/twobirdsfly/Hentai-Park" target="_blank">
+        <span class="repo-author">twobirdsfly</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">Hentai-Park</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">简体中文 · 繁體中文 · 日本語 · 한국어 · English · Español · Русский · العربية 汇聚本子、里番、JAV、写真、视频、小说与游戏，跨站检索与内容管理贯穿阅读、观看和收藏。 &gt; **18+** 仅限成年人在当地法律允许的范围内使用。内容来自第三方站点；HentaiPark 不托管原站内容。 HentaiPark 最初只为 Android 手机开发。**目前唯一推荐日常使用的是 Android 手机版。** 只有手机版的界面布局和操作体验经过真机实测与反复微调。Android 平板和其他各端都还处于原型验证阶段。 - **Android 手机、Android 平板**：均可安装 Android 7.0+ APK，多数设备选 。平板的大屏布局与交互仍在验证中。 - **iPhone、iPad**：iOS 或 iPadOS 15 及以上可试用，IPA 需签名后安装。 - **Windows**：按设备选择 x64 或 ARM64 安装程序或便携 ZIP。 - **macOS** 12 及以上可下载通用 ZIP，支持 Apple 芯片和 Intel。 - **Linux** Ubuntu 26.04 x86_64 可下载 DEB 预览包，也可本地构建和安装。 - **Web**：可自行部署供一人使用，远程访问需要实例凭据，建议使用 HTTPS，可信私网也可用 HTTP 直连。各端之间没有自动同步。 https://github.com/user-attachments/assets/165f1524-9084-4437-bebb-fa9e23ebd316 1. 在「发现」选择内容分类，浏览站点，或搜索作品、标签、链接与番号。 2. 打开作品阅读或播放；将作品加入「收藏」，需要离线时选择下载。 3.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/twobirdsfly/Hentai-Park/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/twobirdsfly/Hentai-Park/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 24.3k</span>
+      <span class="stat-item">⑂ 2.4k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">10</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/fastrepl/anarlog" target="_blank">
+        <span class="repo-author">fastrepl</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">anarlog</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK &amp;amp; native Rust/GPUI alternative to Granola.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">The local-first, open-source AI notepad for meetings. anarlog is an open-source alternative to Granola. It takes notes in your meetings without sending a bot to join the call: it listens to your device audio, can transcribe on your machine, and keeps your notes in a local SQLite database. Windows and Linux builds (beta) and the macOS DMG are on anarlog.so/download. Every option is under Install. | Platform | How to install | Status | | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------ | | macOS 15 or later (Apple Silicon or Intel) | , or the DMG from anarlog.so/download | | | Linux: Debian, Ubuntu | Signed APT repository, commands below | Beta | | Linux</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/fastrepl/anarlog" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/fastrepl/anarlog/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/fastrepl/anarlog/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 13.1k</span>
+      <span class="stat-item">⑂ 1.0k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#dea584"></span><span class="lang-name">Rust</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">11</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/mattpocock/skills" target="_blank">
+        <span class="repo-author">mattpocock</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">skills</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Skills for Real Engineers. Straight from my .agents directory.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">My agent skills that I use every day to do real engineering - not vibe coding. Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve. These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy. If you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter: A plugin updates itself. skills.sh copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/mattpocock/skills" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/mattpocock/skills/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/mattpocock/skills/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 355.4k</span>
+      <span class="stat-item">⑂ 30.1k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#89e051"></span><span class="lang-name">Shell</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">12</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/commaai/openpilot" target="_blank">
+        <span class="repo-author">commaai</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">openpilot</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system in 325+ supported cars. Quick start: openpilot.comma.aimasterrelease-micirelease-tizirelease-mici-stagingrelease-tizi-stagingnightlynightlynightly-devnightly-devnightly-chestnutnightly-chestnut-dev` | installer.comma.ai/commaai/nightly-chestnut-dev | Same as nightly, but includes experimental development features for some cars. | openpilot is developed by comma and by users like you. We welcome both pull requests and issues on GitHub.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/commaai/openpilot" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/commaai/openpilot/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/commaai/openpilot/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 66.6k</span>
+      <span class="stat-item">⑂ 11.7k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">13</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/horizon-rust/horizon" target="_blank">
+        <span class="repo-author">horizon-rust</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">horizon</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Minecraft 26.3 rewritten in Rust.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Minecraft 26.4.1, rewritten from scratch in Rust. Play on existing worlds and servers. You need your own copy of Minecraft: Java Edition. Download Horizon only from playhorizon.dev or this repository's Releases . Other sources are not Horizon. See official download sources . Official SMP: play.playhorizon.dev Running on Horizon's Rust server. Join with Horizon or any Minecraft: Java Edition 26.3 client. *Against Java Edition with Sodium, Lithium, FerriteCore and ImmediatelyFast on a Ryzen 7 9800X3D with an RTX 5080. More computers on the benchmarks page . Our community survival server at play.playhorizon.dev runs on Horizon's own Rust server. Everyone is welcome with Horizon or any Minecraft: Java Edition 26.3 client, no mods required. Say hi on Discord .</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/horizon-rust/horizon" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/horizon-rust/horizon/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/horizon-rust/horizon/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 15.7k</span>
+      <span class="stat-item">⑂ 2.6k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#dea584"></span><span class="lang-name">Rust</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">14</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/0x4m4/hexstrike-ai" target="_blank">
+        <span class="repo-author">0x4m4</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">hexstrike-ai</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">AI-Powered MCP Cybersecurity Automation Platform **Advanced AI-powered penetration testing MCP framework with 150+ security tools and 12+ autonomous AI agents** **Owned &amp; developed by OTT Cybersecurity LLC** 📋 What's New • 🏗️ Architecture • 🚀 Installation • 🛠️ Features • 🤖 AI Agents • 📡 API Reference HexStrike AI MCP v6.0 features a multi-agent architecture with autonomous AI agents, intelligent decision-making, and vulnerability intelligence. 1. **AI Agent Connection** - Claude, GPT, or other MCP-compatible agents connect via FastMCP protocol 2. **Intelligent Analysis** - Decision engine analyzes targets and selects optimal testing strategies 3. **Autonomous Execution** - AI agents execute comprehensive security assessments 4.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/0x4m4/hexstrike-ai" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/0x4m4/hexstrike-ai/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/0x4m4/hexstrike-ai/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 16.4k</span>
+      <span class="stat-item">⑂ 3.4k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">15</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/HKUDS/Vibe-Trading" target="_blank">
+        <span class="repo-author">HKUDS</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">Vibe-Trading</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">&quot;Vibe-Trading: Your Personal Trading Agent&quot;</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">English | 中文 | 日本語 | 한국어 | العربية | Español | Bahasa Indonesia Vibe-Trading: Your Personal Trading Agent One Command to Empower Your Agent with Comprehensive Trading Capabilities 📄 Read the Technical Report &amp;nbsp; GitHub topic rankings by stars · Nov 4, 2026 #3 Algorithmic Trading &amp;nbsp;·&amp;nbsp; Shadow Account &amp;nbsp;&amp;middot;&amp;nbsp; Quick Start &amp;nbsp;&amp;middot;&amp;nbsp; 🎮 What if you ran the central bank? Set interest rates, fight inflation, and avoid a recession in Twelve Months at the Bank , built with Game-Anything . - **2026-12-22** 🧭 **Follow a backtest in chat and jump straight to the results.** Chat highlights each stage as the engine checks your configuration, runs the simulation and collects results. Stage labels are available in all 11 languages.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/HKUDS/Vibe-Trading" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/HKUDS/Vibe-Trading/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/HKUDS/Vibe-Trading/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 42.3k</span>
+      <span class="stat-item">⑂ 6.7k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div></div>
+  <div id="panel-monthly" class="panel" style="display:none"><div class="card">
+  <div class="rank-col"><span class="rank-num">01</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/BaaRai/ARTEX" target="_blank">
+        <span class="repo-author">BaaRai</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">ARTEX</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">**Autonomous penetration testing that keeps its receipts.** Self-hosted multi-agent offensive security. A planner explores, workers run real tools, and every finding stays bound to the assets and HTTP traffic that prove it. Quick start · Install guide · Screenshots · How it works · Installation · Configuration · Security ARTEX is a self-hosted, LLM-driven penetration testing platform. It is not a chat wrapper around a scanner: a planner splits a goal into intents, workers execute them with real tools, and the results are written back into **two linked graphs**: one for what you know about the target, one for how the test is progressing.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/BaaRai/ARTEX" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/BaaRai/ARTEX/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/BaaRai/ARTEX/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 49.7k</span>
+      <span class="stat-item">⑂ 17.9k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#00ADD8"></span><span class="lang-name">Go</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">02</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/openai/plugins" target="_blank">
+        <span class="repo-author">openai</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">plugins</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">OpenAI Plugins</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">This repository contains a curated collection of Codex plugin examples. Each plugin lives under with a required manifest and optional companion surfaces such as , , and other supporting files. The default marketplace lives at and points at the standard directory. API key login users have a separate Highlighted richer examples in this repo include: - for , Code to Canvas, Code Connect, and design system rules - for planning, research, meetings, and knowledge capture - for SwiftUI implementation, refactors, performance, and debugging - for macOS SwiftUI/AppKit workflows, build/run/debug loops, and packaging guidance - for deployment, UI, payments, and database workflows - for Expo and React Native apps, SDK upgrades, EAS workflows, and Codex Run actions - , , and for additional public skill-</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/openai/plugins" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/openai/plugins/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/openai/plugins/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 12.8k</span>
+      <span class="stat-item">⑂ 1.5k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#f1e05a"></span><span class="lang-name">JavaScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">03</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank">
+        <span class="repo-author">elementalsouls</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">Claude-BugHunter</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">A Claude Code skill bundle for bug hunting and external red-team work - 88 skills, 17 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">&gt; A self-contained Claude skill bundle for bug hunting and external red-team work · **88 skills** · 17 slash commands · **681 disclosed-report patterns** (633 now individually cited &amp; auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com). Built by **Sachin Sharma** — Bug Hunting &amp; GenAI Security Research. &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; is a drop-in skill bundle for the Claude Code skills system.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/elementalsouls/Claude-BugHunter/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/elementalsouls/Claude-BugHunter/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 40.4k</span>
+      <span class="stat-item">⑂ 3.5k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">04</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/p-e-w/heretic" target="_blank">
+        <span class="repo-author">p-e-w</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">heretic</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">THIS REPOSITORY HAS BEEN ARCHIVED. See https://github.com/p-e-w/heretic/issues/601 for more information. Training-free language model modification **Remove censorship**, suppress slop, reduce sycophancy, and more. All in an afternoon, on your gaming PC. Modify any LLM that you can run on your hardware[^1] which can reduce the amount of VRAM required to process a model to the same amount that is used to run a typical quantized version of it, at a slight accuracy cost. Set the option to to enable this. Heretic is a unique tool that lets you do what only corporations with access to massive computing power usually do: *Modify,* rather than merely run, language models.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/p-e-w/heretic" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/p-e-w/heretic/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/p-e-w/heretic/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 49.6k</span>
+      <span class="stat-item">⑂ 11.2k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">05</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/stablyai/orca" target="_blank">
+        <span class="repo-author">stablyai</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">orca</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">中文 · 日本語 · 한국어 · Español · Français · Português · Türkçe · Русский · Українська Open source. Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools. Ask from Slack or your phone. When it needs you, it's one tab away. Download Orca &amp;nbsp;·&amp;nbsp; Explore bots → Ask a bot in Slack, Linear, or GitHub to fix a bug, and come back to a tested pull request. It runs on your own Claude Code or Codex. Open its work in Orca to review it or step in. Run any agent in Chat UI or as the raw CLI, and move a conversation between the two without losing context. Hand a big task to one agent. It splits the work, starts worker agents in their own workspaces, and brings their results back to you.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/stablyai/orca" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/stablyai/orca/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/stablyai/orca/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 204.6k</span>
+      <span class="stat-item">⑂ 13.3k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">06</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/mvanhorn/last30days-skill" target="_blank">
+        <span class="repo-author">mvanhorn</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">last30days-skill</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket &amp;amp; 15+ sources.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">English | Français | Deutsch | Español | Português (Brasil) | 日本語 | 简体中文 | العربية | فارسی | Türkçe | Tiếng Việt | Русский | Українська | Bahasa Indonesia | 한국어 **The #1 agentic social search engine — scored by upvotes, likes, views, and real money, not editors.** This README tracks the current v5 pipeline. The runtime skill spec lives in skills/last30days/SKILL.md, which is the source of truth for the latest command and setup behavior. **Claude Code (recommended — auto-updates via marketplace):** **Codex, Cursor, Copilot, Gemini CLI, or any of 50+ Agent Skills hosts:** ( installs globally for your user, available across all projects. Drop it to scope per-project.) More install options (claude.ai web, OpenClaw, manual) in the Install section below. Zero config.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/mvanhorn/last30days-skill" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/mvanhorn/last30days-skill/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/mvanhorn/last30days-skill/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 86.8k</span>
+      <span class="stat-item">⑂ 7.7k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">07</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/VoltAgent/awesome-design-md" target="_blank">
+        <span class="repo-author">VoltAgent</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">awesome-design-md</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Curated collection of DESIGN.md analysis by developer focused websites. Copy a DESIGN.md into your project, tell your AI agent “build me a page that looks like this,” and generate high-quality UI that stays visually consistent with the design language. Built with real design depth — including analyzed patterns, tokens, and rules — for high-quality UI generation, not surface-level outputs. DESIGN.md is a plain-text design system document that AI agents read to generate consistent UI. It's just a markdown file. No Figma exports, no JSON schemas, no special tooling. Drop it into your project root and any AI coding agent or Google Stitch instantly understands how your UI should look. Markdown is the format LLMs read best, so there's nothing to parse or configure.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/VoltAgent/awesome-design-md/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/VoltAgent/awesome-design-md/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 144.3k</span>
+      <span class="stat-item">⑂ 15.5k</span>
+      
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">08</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/pingdotgg/t3code" target="_blank">
+        <span class="repo-author">pingdotgg</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">t3code</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">The best way to control Claude Code, Codex and more from any computer or phone</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">The open-source control plane for coding agents. T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone. It works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any ACP agent. If an agent is set up on your computer, T3 Code can control it. - **Your subscriptions.** T3 Code does not resell tokens. It drives the agents you are already signed in to. - **Every agent in one place.** Change models in the middle of a thread. Let Claude hand a task to Codex. - **Desktop, web, and phone.** One server, and every client shows the same threads. There are apps for iOS and Android. - **Remote ready.** Run agents on any machine.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/pingdotgg/t3code" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/pingdotgg/t3code/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/pingdotgg/t3code/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 108.7k</span>
+      <span class="stat-item">⑂ 18.1k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">09</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/mksglu/context-mode" target="_blank">
+        <span class="repo-author">mksglu</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">context-mode</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">**A free, local plugin for 11 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever.** Agents installing this repo: read install.md. **44K GitHub stars · 1.3M npm downloads** (read 2026-12-22, stats.json) · on the Hacker News front page and GitHub Trending: charts and sources &gt; The Context Mode plugin is free and local, with its source open on GitHub. **Context Mode Gateway** is a separate hosted service with its own account and subscription. It takes the same idea from tool output to the whole conversation: Gateway Recall keeps long sessions searchable, and Gateway Memory shares what your agents learn across sessions and tools.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/mksglu/context-mode" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/mksglu/context-mode/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/mksglu/context-mode/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 43.9k</span>
+      <span class="stat-item">⑂ 2.9k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#f1e05a"></span><span class="lang-name">JavaScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">10</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/cursor/plugins" target="_blank">
+        <span class="repo-author">cursor</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">plugins</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Cursor plugin specification and official plugins</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Official Cursor plugins for popular developer tools, frameworks, and SaaS products. Each plugin is a standalone directory at the repository root with its own manifest. | | Plugin | Author | Category | (from marketplace) | |:-------|:-------|:-------|:---------|:-------------------------------------| | | Teaching | Cursor | Utilities | Skill mapping, practice plans, and learning retrospectives. | | | Continual Learning | Eric Zakariasson | Developer Tools | Incremental transcript-driven memory updates for AGENTS.md using high-signal bullet points only. | | | Cursor Team Kit | Eric Zakariasson | Developer Tools | Internal team workflows for CI, code review, shipping, local automation, and verification.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/cursor/plugins" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/cursor/plugins/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/cursor/plugins/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 27.1k</span>
+      <span class="stat-item">⑂ 3.0k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">11</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/MengTo/Skills" target="_blank">
+        <span class="repo-author">MengTo</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">Skills</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">These are the skills I open sourced from my landing pages, games and films. Give a linked to Codex, Claude Code or Cursor with the page or scene you want to build. At DesignCode, I teach courses on using AI tools to build apps and games. | Try the page | How I made it | Open-source skills | | Exuvia | I used GPT-6.2 Astra on Extra High to code a 3D robot that follows the cursor and scans the interface. Rain collects on the glass buttons and drips off. | Project Scan UI · Rain on Controls | | Folvra | I designed the ledger with Seedream 5.0 Pro, then used Seedream 5.5 for transparent PNG layers. The layers let me animate the drawings and reveal their ink on hover.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/MengTo/Skills" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/MengTo/Skills/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/MengTo/Skills/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 13.1k</span>
+      <span class="stat-item">⑂ 1.4k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#e34c26"></span><span class="lang-name">HTML</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">12</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/HKUDS/CLI-Anything" target="_blank">
+        <span class="repo-author">HKUDS</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">CLI-Anything</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">&quot;CLI-Anything: Making ALL Software Agent-Native&quot; -- CLI-Hub: https://clianything.cc/</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">&amp;nbsp; CLI-Anything: Making ALL Software Agent-Native Today's Software Serves Humans👨‍💻. Tomorrow's Users will be Agents🤖. CLI-Anything: Bridging the Gap Between AI Agents and the World's Software **🌐 CLI-Hub**: then — browse, install, and manage all community-built CLIs. Want to add your own? Open a PR — the hub updates instantly. **🎬 See Demos**: Watch AI agents use generated CLIs plus preview, live preview, and trajectory loops to produce real artifacts — CAD builds, 3D scenes, diagrams, gameplay, subtitles, and more.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/HKUDS/CLI-Anything" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/HKUDS/CLI-Anything/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/HKUDS/CLI-Anything/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 75.3k</span>
+      <span class="stat-item">⑂ 6.8k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">13</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/google-labs-code/stitch-skills" target="_blank">
+        <span class="repo-author">google-labs-code</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">stitch-skills</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">A collection of agent skills and plugins for Google Stitch, following the Agent Skills open standard. Compatible with coding agents including Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, and OpenCode. These skills require the **Stitch MCP** server (). 1. **Create a Stitch API key** at stitch.withgoogle.com (**Settings → API Keys**), or see the Stitch MCP Setup Instructions for OAuth / Google Cloud authentication. 2. **Add the MCP server** for your agent below *(store API keys in your global/user config or environment variables — never commit keys to git)*: Antigravity — ~/.gemini/config/mcp_config.json Add to (global), then verify under **Customizations → Installed → MCP Servers** (or in the CLI): Verify with or inside a session.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/google-labs-code/stitch-skills" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/google-labs-code/stitch-skills/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/google-labs-code/stitch-skills/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 18.7k</span>
+      <span class="stat-item">⑂ 1.7k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">14</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank">
+        <span class="repo-author">lemomo-ai</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">lemo-opuscar</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Claude Opus 5.5, with no video model. By Lemomo. · 一套用代码做片的风格工具箱：99 种现成风格，也能做出你自己的</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">** 99 film styles for your coding agent. Pick one, bring your story, and the agent makes the film, entirely in code.** 99 种影片风格，每种都配一支完全用代码做出来的短片 · 🇨🇳 中文用户请看 简体中文说明 Official repo: github.com/lemomo-ai/lemo-opuscar · by Lemomo (@lemomo_ai) &gt; **This release was audited and improved with Claude Fable 5.2.** &gt; **Built for Claude.** Claude Fable, Opus and Sonnet all work; set effort to **high** (in Claude Code, type ). Other models may not reproduce the styles well, so use them with care. - **2026-11-26** · **20,000 stars, thank you!** A new thank-you film, *Twenty Thousand Dominoes*: one domino for every star, built in Blender from Python.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/lemomo-ai/lemo-opuscar/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 32.0k</span>
+      <span class="stat-item">⑂ 4.3k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#f1e05a"></span><span class="lang-name">JavaScript</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">15</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/anthropics/skills" target="_blank">
+        <span class="repo-author">anthropics</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">skills</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Public repository for Agent Skills</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">&gt; **Note:** This repository contains Anthropic's implementation of skills for Claude. For information about the Agent Skills standard, see agentskills.io. Skills are folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks. Skills teach Claude how to complete specific tasks in a repeatable way, whether that's creating documents with your company's brand guidelines, analyzing data using your organization's specific workflows, or automating personal tasks. For more information, check out: - Equipping agents for the real world with Agent Skills This repository contains skills that demonstrate what's possible with Claude's skills system.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/anthropics/skills" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/anthropics/skills/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/anthropics/skills/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 210.9k</span>
+      <span class="stat-item">⑂ 24.6k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">16</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/obra/superpowers" target="_blank">
+        <span class="repo-author">obra</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">superpowers</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">An agentic skills framework &amp;amp; software development methodology that works.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them. It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it *doesn't* just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do. Once it's teased a spec out of the conversation, it shows it to you in chunks short enough to actually read and digest. After you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/obra/superpowers" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/obra/superpowers/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/obra/superpowers/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 342.3k</span>
+      <span class="stat-item">⑂ 30.3k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#89e051"></span><span class="lang-name">Shell</span></span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="rank-col"><span class="rank-num">17</span></div>
+  <div class="card-body">
+    <div class="repo-line">
+      <a class="repo-name" href="https://github.com/heygen-com/hyperframes" target="_blank">
+        <span class="repo-author">heygen-com</span
+        ><span class="repo-sep"> / </span
+        ><span class="repo-title">hyperframes</span>
+      </a>
+      
+    </div>
+    <p class="desc-en">Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.</p><div class="readme-preview"><span class="readme-label">README 摘要</span><p class="readme-text">The open-source AI video editor: create, edit, remake. Write HTML. Render video. Built for agents. HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that. Underneath, HyperFrames is a free, open-source framework (Apache 2.0) for turning HTML, CSS, JavaScript, media and seekable animations into deterministic MP4 videos. Use it locally with the CLI, from AI coding agents like Claude Code, Codex and Cursor with skills, or as the rendering core behind hosted authoring workflows. No React required.</p></div>
+    
+    <div class="actions">
+      <a href="https://github.com/heygen-com/hyperframes" target="_blank" class="btn btn-gh">GitHub →</a>
+      <a href="https://github.com/heygen-com/hyperframes/blob/HEAD/README.md" target="_blank" class="btn btn-readme">README</a>
+      <a href="https://github.com/heygen-com/hyperframes/issues" target="_blank" class="btn btn-issues">Issues</a>
+      <span class="stat-sep"></span>
+      <span class="stat-item">★ 112.1k</span>
+      <span class="stat-item">⑂ 10.5k</span>
+      <span class="lang-chip"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></span>
+    </div>
+  </div>
+</div></div>
+
+  <div class="no-result" id="empty">没有找到匹配的项目</div>
+</div>
+
+<script>
+var COUNTS={"daily":20,"weekly":15,"monthly":17};
+var LABELS={"daily":"今日热榜","weekly":"本周热榜","monthly":"本月热榜"};
+var currentPeriod="daily";
+
+function switchTab(period){
+  if(period===currentPeriod)return;
+  currentPeriod=period;
+  ["daily","weekly","monthly"].forEach(function(p){
+    document.getElementById("panel-"+p).style.display=p===period?"":"none";
+    document.querySelector("[data-period="+p+"]").classList.toggle("active",p===period);
+  });
+  var inp=document.querySelector(".search");
+  inp.value="";
+  document.getElementById("cnt").textContent="共 "+COUNTS[period]+" 个项目";
+  document.getElementById("period-label").textContent=LABELS[period];
+  document.getElementById("empty").style.display="none";
+  document.querySelectorAll("#panel-"+period+" .card").forEach(function(c){c.classList.remove("hidden");});
+}
+
+function onSearch(q){
+  q=q.trim().toLowerCase();
+  var cards=document.querySelectorAll("#panel-"+currentPeriod+" .card"),shown=0;
+  cards.forEach(function(c){
+    var show=!q||c.textContent.toLowerCase().indexOf(q)>=0;
+    c.classList.toggle("hidden",!show);
+    if(show)shown++;
+  });
+  document.getElementById("cnt").textContent="共 "+shown+" 个项目";
+  document.getElementById("empty").style.display=shown?"none":"block";
+}
+</script>
+</body>
+</html>
