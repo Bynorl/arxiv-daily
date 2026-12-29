@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>arxiv CV 日报 · 2026年12月29日</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#1a3a6e;color:#eef6ff;font-size:15px;min-height:100vh}
+#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.back-bar,.hd,.stats,.ctrl,.main{position:relative;z-index:1}
+
+/* ── 顶栏 ── */
+.back-bar{background:rgba(255,255,255,.10);padding:10px 18px;border-bottom:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px)}
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:#7dd8ff;font-size:14px;font-weight:600;text-decoration:none;padding:6px 14px;border-radius:8px;background:rgba(255,255,255,.10);border:1px solid rgba(120,200,255,.40);transition:all .2s}
+.back-btn:hover{background:rgba(255,255,255,.18);box-shadow:0 0 16px rgba(56,182,255,.35)}
+
+/* ── 页头 ── */
+.hd{background:rgba(255,255,255,.10);backdrop-filter:blur(24px);color:#fff;padding:30px 20px 22px;text-align:center;border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 4px 32px rgba(0,0,0,.20)}
+.hd-title{font-size:27px;font-weight:800;letter-spacing:4px;background:linear-gradient(90deg,#38b6ff 0%,#a78bfa 45%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 14px rgba(56,182,255,.5))}
+.hd .sub{margin-top:7px;color:rgba(255,255,255,.70);font-size:13px;letter-spacing:1.5px}
+.hd .tot{margin-top:9px;font-size:22px;font-weight:700;color:#7dd8ff;text-shadow:0 0 20px rgba(56,182,255,.5)}
+.author{margin-top:10px;font-size:12px;color:rgba(255,255,255,.45);letter-spacing:1.5px;font-style:italic}
+
+/* ── 统计栏 ── */
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:11px 16px;background:rgba(0,20,60,.35);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.12)}
+.stat-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#cce8ff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.stat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;box-shadow:0 0 6px currentColor}
+
+/* ── 搜索/筛选栏 ── */
+.ctrl{background:rgba(0,20,60,.40);backdrop-filter:blur(24px);padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.14);position:sticky;top:0;z-index:99;box-shadow:0 4px 24px rgba(0,0,0,.18)}
+.search{width:100%;padding:10px 20px;border:1px solid rgba(255,255,255,.30);border-radius:24px;font-size:15px;outline:none;background:rgba(255,255,255,.10);color:#eef6ff;transition:all .25s}
+.search::placeholder{color:rgba(255,255,255,.45)}
+.search:focus{border-color:rgba(120,210,255,.80);background:rgba(255,255,255,.16);box-shadow:0 0 20px rgba(56,182,255,.25)}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.filter-btn{padding:6px 14px;border:1px solid rgba(255,255,255,.30);border-radius:18px;background:rgba(0,20,55,.35);cursor:pointer;font-size:12px;color:#cce8ff;transition:all .2s;touch-action:manipulation;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.filter-btn:hover{border-color:var(--cc,#38b6ff);color:#fff;background:rgba(0,30,80,.50)}
+.filter-btn.active{background:rgba(30,100,200,.55);border-color:#38b6ff;color:#fff;box-shadow:0 0 14px rgba(56,182,255,.30);font-weight:600}
+
+/* ── 卡片区 ── */
+.main{max-width:980px;margin:0 auto;padding:20px 16px}
+.count{color:rgba(255,255,255,.55);font-size:12px;margin-bottom:14px;text-align:right}
+
+.card{background:rgba(8,24,60,.78);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 20px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,.40),0 0 20px rgba(56,182,255,.18);border-color:rgba(120,210,255,.45)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{padding:3px 10px;border-radius:10px;color:#fff;font-size:11px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.45);text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.pub-date{color:rgba(255,255,255,.60);font-size:12px;white-space:nowrap;margin-left:8px}
+
+.title-en{font-size:15px;line-height:1.6;margin-bottom:5px}
+.title-en a{color:#eef6ff;text-decoration:none;transition:color .2s;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.title-en a:hover{color:#7dd8ff;text-shadow:0 0 12px rgba(56,182,255,.4)}
+.title-zh{color:#b8d8f0;font-size:14px;line-height:1.7;margin-bottom:8px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.authors{color:rgba(255,255,255,.65);font-size:12px;margin-bottom:12px}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.btn{padding:6px 16px;border-radius:8px;font-size:13px;text-decoration:none;font-weight:500;transition:all .2s;border:1px solid transparent;touch-action:manipulation}
+.btn-abs{background:rgba(56,182,255,.20);color:#7dd8ff;border-color:rgba(56,182,255,.45)}
+.btn-abs:hover{background:rgba(56,182,255,.35);box-shadow:0 0 14px rgba(56,182,255,.30)}
+.btn-pdf{background:rgba(255,100,80,.18);color:#ff9077;border-color:rgba(255,100,80,.40)}
+.btn-pdf:hover{background:rgba(255,100,80,.30);box-shadow:0 0 14px rgba(255,100,80,.25)}
+.btn-html{background:rgba(52,211,153,.18);color:#34d399;border-color:rgba(52,211,153,.40)}
+.btn-html:hover{background:rgba(52,211,153,.30);box-shadow:0 0 14px rgba(52,211,153,.25)}
+.github-link{color:#5ee8b0;font-size:13px;font-weight:600;text-decoration:none;text-shadow:0 0 8px rgba(52,211,153,.35)}
+.github-link:hover{text-shadow:0 0 16px rgba(52,211,153,.60)}
+.no-github{color:rgba(255,255,255,.38);font-size:12px}
+
+.toggle{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;color:rgba(255,255,255,.60);touch-action:manipulation;width:100%;transition:all .2s}
+.toggle:hover{background:rgba(56,182,255,.14);border-color:rgba(120,210,255,.45);color:#7dd8ff}
+.abs-body{margin-top:10px}
+.abs-en{color:#c8e0f4;font-size:13px;line-height:1.8;padding:12px 16px;background:rgba(4,14,40,.75);border:1px solid rgba(255,255,255,.12);border-radius:8px;margin-bottom:8px}
+.abs-zh{color:#d2eafc;font-size:13px;line-height:1.9;padding:12px 16px;background:rgba(8,28,65,.72);border:1px solid rgba(100,180,255,.22);border-radius:8px}
+
+.no-result{text-align:center;padding:60px;color:rgba(255,255,255,.40);font-size:15px}
+
+@media(max-width:600px){
+  .hd-title{font-size:20px;letter-spacing:2px}
+  .card{padding:14px}
+  .title-en{font-size:14px}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<div class="back-bar">
+  <a href="../index.html" class="back-btn">← 返回首页</a>
+</div>
+<div class="hd">
+  <div class="hd-title">◈ ARXIV · CV DAILY ◈</div>
+  <div class="sub">COMPUTER VISION AND PATTERN RECOGNITION · DAILY PAPERS</div>
+  <div class="tot">17 篇论文 &nbsp;·&nbsp; 2026年12月29日</div>
+  <div class="author">curated by binbinyang</div>
+</div>
+<div class="stats"><div class="stat-item"><span class="stat-dot" style="background:#e74c3c"></span>目标检测/分割: 12篇</div><div class="stat-item"><span class="stat-dot" style="background:#3498db"></span>多模态/VLM: 11篇</div><div class="stat-item"><span class="stat-dot" style="background:#9b59b6"></span>生成模型/扩散: 5篇</div><div class="stat-item"><span class="stat-dot" style="background:#1abc9c"></span>3D视觉: 7篇</div><div class="stat-item"><span class="stat-dot" style="background:#e67e22"></span>视频理解: 2篇</div><div class="stat-item"><span class="stat-dot" style="background:#27ae60"></span>机器人视觉: 4篇</div><div class="stat-item"><span class="stat-dot" style="background:#e91e63"></span>医学图像: 2篇</div><div class="stat-item"><span class="stat-dot" style="background:#f39c12"></span>遥感: 3篇</div></div>
+<div class="ctrl">
+  <input class="search" type="text" placeholder="⌕  搜索论文标题关键词…" oninput="onSearch(this.value)">
+  <div class="filters"><button class="filter-btn active" onclick="filterBy('all',this)">全部 (17)</button>
+<button class="filter-btn" onclick="filterBy('目标检测/分割',this)" style="--cc:#e74c3c">目标检测/分割 (12)</button>
+<button class="filter-btn" onclick="filterBy('多模态/VLM',this)" style="--cc:#3498db">多模态/VLM (11)</button>
+<button class="filter-btn" onclick="filterBy('生成模型/扩散',this)" style="--cc:#9b59b6">生成模型/扩散 (5)</button>
+<button class="filter-btn" onclick="filterBy('3D视觉',this)" style="--cc:#1abc9c">3D视觉 (7)</button>
+<button class="filter-btn" onclick="filterBy('视频理解',this)" style="--cc:#e67e22">视频理解 (2)</button>
+<button class="filter-btn" onclick="filterBy('机器人视觉',this)" style="--cc:#27ae60">机器人视觉 (4)</button>
+<button class="filter-btn" onclick="filterBy('医学图像',this)" style="--cc:#e91e63">医学图像 (2)</button>
+<button class="filter-btn" onclick="filterBy('遥感',this)" style="--cc:#f39c12">遥感 (3)</button>
+</div>
+</div>
+<div class="main">
+  <div class="count" id="cnt">显示 17 篇论文</div>
+  <div id="papers">
+<div class="card" data-cats="目标检测/分割|多模态/VLM|生成模型/扩散|3D视觉" style="border-left:4px solid #e74c3c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#e74c3c">目标检测/分割</span><span class="tag" style="background:#3498db">多模态/VLM</span><span class="tag" style="background:#9b59b6">生成模型/扩散</span><span class="tag" style="background:#1abc9c">3D视觉</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.41293v2" target="_blank">WorldGPT: Geometry-Grounded Video Synthesis with Revisit Consistency and Input Fidelity</a></h3>
+  <p  class="title-zh">WorldGPT: Geometry-Grounded Video Synthesis with Revisit Consistency and Input Fidelity</p>
+  <p  class="authors">Man Jiang、Zhenshan Tan、Jialin Guan、Deyi Ji、Qi Zhu 等</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.41293v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.41293v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.41293v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">Executable 3D worlds provide a controllable interface for video synthesis, with scene programs specifying geometry, motion, and camera trajectories. Translating these specifications into realistic videos requires preserving fine input structures and maintaining previously generated appearance across scene revisits. We present WorldGPT, a geometry-grounded video synthesis framework, together with a dataset suite for learning and evaluating both capabilities. The suite contains over 24K examples spanning text preservation, hand preservation, and appearance consistency. It combines rendered scenes with real hand videos, providing paired guidance and target videos, region annotations, aligned text-editing pairs, and paired trajectories through static and dynamic worlds. WorldGPT strengthens text and hand preservation through region-aware flow-matching supervision, emphasizing small but structurally important regions. For revisit consistency, geometry-addressed appearance memory uses known geometry and persistent surface correspondences to align historical appearance with target views. Validity filtering ensures reliable appearance reuse, without requiring geometry re-estimation from generated images. WorldGPT also supports local text and object editing through scene controls and appearance memory. Compared with the original Wan control model, WorldGPT improves hand keypoint PCK and text exact-match accuracy by 21.27 and 10.35 percentage points, respectively, and reduces cross-segment RGB mean absolute error by 64.9\% on static scenes and 62.0\% on dynamic scenes.</p>
+      <p class="abs-zh">Executable 3D worlds provide a controllable interface for video synthesis, with scene programs specifying geometry, motion, and camera trajectories. Translating these specifications into realistic videos requires preserving fine input structures and maintaining previously generated appearance across scene revisits. We present WorldGPT, a geometry-grounded video synthesis framework, together with a dataset suite for learning and evaluating both capabilities. The suite contains over 24K examples spanning text preservation, hand preservation, and appearance consistency. It combines rendered scenes with real hand videos, providing paired guidance and target videos, region annotations, aligned text-editing pairs, and paired trajectories through static and dynamic worlds. WorldGPT strengthens text and hand preservation through region-aware flow-matching supervision, emphasizing small but structurally important regions. For revisit consistency, geometry-addressed appearance memory uses known geometry and persistent surface correspondences to align historical appearance with target views. Validity filtering ensures reliable appearance reuse, without requiring geometry re-estimation from generated images. WorldGPT also supports local text and object editing through scene controls and appearance memory. Compared with the original Wan control model, WorldGPT improves hand keypoint PCK and text exact-match accuracy by 21.27 and 10.35 percentage points, respectively, and reduces cross-segment RGB mean absolute error by 64.9\% on static scenes and 62.0\% on dynamic scenes.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="目标检测/分割|生成模型/扩散" style="border-left:4px solid #e74c3c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#e74c3c">目标检测/分割</span><span class="tag" style="background:#9b59b6">生成模型/扩散</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.41443v2" target="_blank">PixRenderer: VAE-Free Streaming Generative Reference Rendering</a></h3>
+  <p  class="title-zh">PixRenderer: VAE-Free Streaming Generative Reference Rendering</p>
+  <p  class="authors">Guian Fang、Dongyue Lu、Shengju Qian、Hanlin Chen、Dixuan Lin 等</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.41443v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.41443v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.41443v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.</p>
+      <p class="abs-zh">Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="多模态/VLM|3D视觉|遥感" style="border-left:4px solid #3498db">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#3498db">多模态/VLM</span><span class="tag" style="background:#1abc9c">3D视觉</span><span class="tag" style="background:#f39c12">遥感</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.41252v2" target="_blank">Mixture of Earths: A Layer-Selection Framework for Fusing Geospatial Foundation Models</a></h3>
+  <p  class="title-zh">Mixture of Earths: A Layer-Selection Framework for Fusing Geospatial Foundation Models</p>
+  <p  class="authors">Georgios Athanasiou、Carmen Oliver Huidobro、Christian Lange、Choukouriyah Arinloye、Ioannis Papoutsis 等</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.41252v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.41252v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.41252v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">Geospatial foundation models (GFMs) capture different aspects of Earth observation data, yet fusing them is fragile: a poorly chosen strategy can perform worse than a single model. We treat every layer of every frozen GFM as one pool of candidate members and propose Mixture of Earths (MoEarths), a framework in which the downstream task decides which members to fuse and how many, by ranking members with the task's labels and choosing their number on validation. We compare its task-driven instances with fixed fusion and with selection by predefined rules or representation similarity, on Tessera, CopernicusFM and DINOv3-SAT, five GEO-Bench-2 tasks and a linear probe. The only family whose methods is not outperformed beyond seed noise by any single-model or concatenation baseline is the task-driven selection. Its best instance, a top-k router with learned gates, improves on it by up to 7.6 mIoU over the best single layer chosen on validation, matches or exceeds every single-model and concatenation baseline on all five tasks, and keeps only the dominant model when one suffices.</p>
+      <p class="abs-zh">Geospatial foundation models (GFMs) capture different aspects of Earth observation data, yet fusing them is fragile: a poorly chosen strategy can perform worse than a single model. We treat every layer of every frozen GFM as one pool of candidate members and propose Mixture of Earths (MoEarths), a framework in which the downstream task decides which members to fuse and how many, by ranking members with the task's labels and choosing their number on validation. We compare its task-driven instances with fixed fusion and with selection by predefined rules or representation similarity, on Tessera, CopernicusFM and DINOv3-SAT, five GEO-Bench-2 tasks and a linear probe. The only family whose methods is not outperformed beyond seed noise by any single-model or concatenation baseline is the task-driven selection. Its best instance, a top-k router with learned gates, improves on it by up to 7.6 mIoU over the best single layer chosen on validation, matches or exceeds every single-model and concatenation baseline on all five tasks, and keeps only the dominant model when one suffices.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="目标检测/分割|多模态/VLM|3D视觉|遥感" style="border-left:4px solid #e74c3c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#e74c3c">目标检测/分割</span><span class="tag" style="background:#3498db">多模态/VLM</span><span class="tag" style="background:#1abc9c">3D视觉</span><span class="tag" style="background:#f39c12">遥感</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.40864v2" target="_blank">Semantic-ATDOM: Open-Vocabulary Semantic Active TDOM Generation from UAV Imagery</a></h3>
+  <p  class="title-zh">Semantic-ATDOM: Open-Vocabulary Semantic Active TDOM Generation from UAV Imagery</p>
+  <p  class="authors">Wanyun Li、Zipeng Xu、Yiwei Xu、Shiquan Liu、Yifei Yu 等</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.40864v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.40864v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.40864v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">Near real-time semantic TDOM (True Digital Orthophoto Map) generation from UAV imagery is crucial for disaster response, demanding active, low-latency processing during image acquisition. We present Semantic-ATDOM, a novel framework that actively generates semantic 2D panoramic maps via integrating online SfM, incremental 3D Gaussian Splatting (3DGS) optimization, and 2D open-vocabulary segmentation. Specifically, we enhance incremental 3D Gaussian optimization with a hierarchical structure, propagating pixel-wise semantic labels from foundation models to 3D Gaussians via reliability-weighted mapping. To address inconsistent cross-view semantic labels, we introduce a multi-view fusion mechanism that incrementally updates semantic states of Gaussians using historical and incoming image contexts. For robust orthographic output, a heuristic strategy eliminates Gaussians with excessive scale and insufficient viewing-direction support. Experiments show that our framework achieves competitive performance compared to state-of-the-art methods on indoor scenes, and consistently outperforms existing approaches in semantic accuracy and per-image latency on large-scale UAV scenes. Project page: https://semantic-atdom.pages.dev/</p>
+      <p class="abs-zh">Near real-time semantic TDOM (True Digital Orthophoto Map) generation from UAV imagery is crucial for disaster response, demanding active, low-latency processing during image acquisition. We present Semantic-ATDOM, a novel framework that actively generates semantic 2D panoramic maps via integrating online SfM, incremental 3D Gaussian Splatting (3DGS) optimization, and 2D open-vocabulary segmentation. Specifically, we enhance incremental 3D Gaussian optimization with a hierarchical structure, propagating pixel-wise semantic labels from foundation models to 3D Gaussians via reliability-weighted mapping. To address inconsistent cross-view semantic labels, we introduce a multi-view fusion mechanism that incrementally updates semantic states of Gaussians using historical and incoming image contexts. For robust orthographic output, a heuristic strategy eliminates Gaussians with excessive scale and insufficient viewing-direction support. Experiments show that our framework achieves competitive performance compared to state-of-the-art methods on indoor scenes, and consistently outperforms existing approaches in semantic accuracy and per-image latency on large-scale UAV scenes. Project page: https://semantic-atdom.pages.dev/</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="目标检测/分割|3D视觉|视频理解" style="border-left:4px solid #e74c3c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#e74c3c">目标检测/分割</span><span class="tag" style="background:#1abc9c">3D视觉</span><span class="tag" style="background:#e67e22">视频理解</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.40687v2" target="_blank">Compact and Unified Feed-Forward 4D Gaussian Splatting</a></h3>
+  <p  class="title-zh">Compact and Unified Feed-Forward 4D Gaussian Splatting</p>
+  <p  class="authors">Minseo Lee、Joonhyuk Park、Byeonghyeon Lee、Minhyeok Roh、Bongho Lee 等</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.40687v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.40687v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.40687v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">4D Gaussian Splatting (4DGS) enables high-fidelity reconstruction and real-time rendering of dynamic scenes. Despite advances in feed-forward methods that avoid costly per-scene optimization, producing compact, spatiotemporally consistent representations of long multi-view sequences remains challenging. We present a pose-free, feed-forward framework that reconstructs a unified, compact 4D Gaussian representation from unposed videos captured by static, synchronized cameras. First, we introduce an autoregressive reconstruction scheme that combines efficient chunk-wise processing with reference and previous-chunk memories maintained in a key--value (KV) cache. These memories promote spatial and temporal consistency without the computational overhead of global attention across the entire sequence. Second, inspired by the predict-and-correct principle of video compression, we reuse previously reconstructed Gaussians and allocate new ones only where reconstruction errors indicate they are needed, reducing redundancy within and across chunks. Applying this strategy during autoregressive training encourages Gaussians to persist across chunks. Our method achieves higher PSNR than NoPo4D with 93--95% fewer Gaussians on N3DV and ExoRecon and reduces chunk-boundary jitter on N3DV.</p>
+      <p class="abs-zh">4D Gaussian Splatting (4DGS) enables high-fidelity reconstruction and real-time rendering of dynamic scenes. Despite advances in feed-forward methods that avoid costly per-scene optimization, producing compact, spatiotemporally consistent representations of long multi-view sequences remains challenging. We present a pose-free, feed-forward framework that reconstructs a unified, compact 4D Gaussian representation from unposed videos captured by static, synchronized cameras. First, we introduce an autoregressive reconstruction scheme that combines efficient chunk-wise processing with reference and previous-chunk memories maintained in a key--value (KV) cache. These memories promote spatial and temporal consistency without the computational overhead of global attention across the entire sequence. Second, inspired by the predict-and-correct principle of video compression, we reuse previously reconstructed Gaussians and allocate new ones only where reconstruction errors indicate they are needed, reducing redundancy within and across chunks. Applying this strategy during autoregressive training encourages Gaussians to persist across chunks. Our method achieves higher PSNR than NoPo4D with 93--95% fewer Gaussians on N3DV and ExoRecon and reduces chunk-boundary jitter on N3DV.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="目标检测/分割|多模态/VLM|医学图像" style="border-left:4px solid #e74c3c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#e74c3c">目标检测/分割</span><span class="tag" style="background:#3498db">多模态/VLM</span><span class="tag" style="background:#e91e63">医学图像</span></div>
+    <span class="pub-date">2026-12-23</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.39993v2" target="_blank">Local Equilibrium Adaptation of Foundation Models for MRI Reconstruction</a></h3>
+  <p  class="title-zh">Local Equilibrium Adaptation of Foundation Models for MRI Reconstruction</p>
+  <p  class="authors">Valiyeh A. Nezhad、Tolga Çukur</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.39993v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.39993v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.39993v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">Medical foundation models (FMs) offer access to rich visual representations learned from multimodal datasets substantially larger than raw k-space datasets typically available to build MRI reconstruction models. However, their use in MRI has primarily focused on downstream image analysis, whereas recent attempts to incorporate their pretrained representations into image formation through feature-based regularization or unrolling have yielded limited gains over task-specific reconstruction methods. Here we propose LEAF-MRI, a physics-aware adaptation framework that reconciles pretrained priors with subject-specific measurements by establishing local equilibria at successive decoder stages of a frozen FM. Each local equilibrium adapter guides iterative refinement of a separate image-domain reconstruction state under a fixed decoder representation, restricting learned corrections to the nullspace of a stage-specific imaging operator. As the reconstruction state propagates across adapters at finer resolutions, adapter-matched data consistency incorporates progressively larger regions of acquired k-space. By decoupling iterative image refinement from the propagation of pretrained representations, LEAF-MRI computes multiple local equilibria with a single forward pass through the FM. Our theoretical analysis characterizes the uniqueness and convergence of local equilibria and explains how iterative refinement within each adapter reduces sensitivity to initialization, limiting the propagation of reconstruction errors across adapters. With less than 1% of the FM parameter count trainable, LEAF-MRI attains similar performance across FM backbones, and outperforms data-driven adaptation and unrolled integration of the same backbones as well as state-of-the-art task-specific and FM-based reconstruction methods in nearly all within- and cross-dataset evaluations on brain and knee MRI.</p>
+      <p class="abs-zh">Medical foundation models (FMs) offer access to rich visual representations learned from multimodal datasets substantially larger than raw k-space datasets typically available to build MRI reconstruction models. However, their use in MRI has primarily focused on downstream image analysis, whereas recent attempts to incorporate their pretrained representations into image formation through feature-based regularization or unrolling have yielded limited gains over task-specific reconstruction methods. Here we propose LEAF-MRI, a physics-aware adaptation framework that reconciles pretrained priors with subject-specific measurements by establishing local equilibria at successive decoder stages of a frozen FM. Each local equilibrium adapter guides iterative refinement of a separate image-domain reconstruction state under a fixed decoder representation, restricting learned corrections to the nullspace of a stage-specific imaging operator. As the reconstruction state propagates across adapters at finer resolutions, adapter-matched data consistency incorporates progressively larger regions of acquired k-space. By decoupling iterative image refinement from the propagation of pretrained representations, LEAF-MRI computes multiple local equilibria with a single forward pass through the FM. Our theoretical analysis characterizes the uniqueness and convergence of local equilibria and explains how iterative refinement within each adapter reduces sensitivity to initialization, limiting the propagation of reconstruction errors across adapters. With less than 1% of the FM parameter count trainable, LEAF-MRI attains similar performance across FM backbones, and outperforms data-driven adaptation and unrolled integration of the same backbones as well as state-of-the-art task-specific and FM-based reconstruction methods in nearly all within- and cross-dataset evaluations on brain and knee MRI.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="目标检测/分割|多模态/VLM|生成模型/扩散" style="border-left:4px solid #e74c3c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#e74c3c">目标检测/分割</span><span class="tag" style="background:#3498db">多模态/VLM</span><span class="tag" style="background:#9b59b6">生成模型/扩散</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.41405v2" target="_blank">Discriminative Flow Matching: A Teacher-Guided Feature Regularizer</a></h3>
+  <p  class="title-zh">Discriminative Flow Matching: A Teacher-Guided Feature Regularizer</p>
+  <p  class="authors">Om Govind Jha、Manoj Bamniya、Ayon Borthakur</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.41405v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.41405v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.41405v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">We investigate whether a teacher-guided latent vector field can serve as a feature-space regularizer for discriminative visual representation learning. We introduce Discriminative Flow Matching (DFM), pairing a strongly augmented student representation with a weakly augmented exponential-moving-average (EMA) teacher representation. A conditional vector field is trained along linear interpolations between the two representations, while a sample-dependent scalar gate scales the predicted residual and an endpoint constraint couples the refined representation to the teacher target. The EMA teacher is used only during training, and on standard CIFAR-100 classification the auxiliary modules can be discarded at inference with minimal accuracy change (our compression, retrieval, and CIFAR-100 pruning evaluations retain the one-step refined feature). Across evaluations on CIFAR-100, CUB-200, FGVC-Aircraft, and Stanford Cars and in ViT-Base scaling, DFM improves over the baseline on most benchmarks, lowers expected calibration error (ECE) on pretrained fine-grained benchmarks, and degrades more gently than Mixup-CutMix, label smoothing, and the baseline under zero-shot structured MLP-channel pruning on CUB-200, FGVC-Aircraft, and CIFAR-100. Furthermore, after recovery fine-tuning under quantization and structured pruning without re-indexing existing database embeddings, DFM achieves $55.67\pm0.70\%$ mean un-reindexed top-1 retrieval accuracy ($67.00\pm0.79\%$ with 4-bit weights and 8-bit activations) across a 50/50 mixed database, preserving higher mean-centered cosine alignment (0.82) and lower cross-model bias ($34.54\pm0.80\%$) than standard regularizers. Finally, training DFM and Mixup-CutMix separately and averaging their predicted probabilities avoids the interference seen under joint training, outperforming both standalone models and joint training on all three tested benchmarks.</p>
+      <p class="abs-zh">We investigate whether a teacher-guided latent vector field can serve as a feature-space regularizer for discriminative visual representation learning. We introduce Discriminative Flow Matching (DFM), pairing a strongly augmented student representation with a weakly augmented exponential-moving-average (EMA) teacher representation. A conditional vector field is trained along linear interpolations between the two representations, while a sample-dependent scalar gate scales the predicted residual and an endpoint constraint couples the refined representation to the teacher target. The EMA teacher is used only during training, and on standard CIFAR-100 classification the auxiliary modules can be discarded at inference with minimal accuracy change (our compression, retrieval, and CIFAR-100 pruning evaluations retain the one-step refined feature). Across evaluations on CIFAR-100, CUB-200, FGVC-Aircraft, and Stanford Cars and in ViT-Base scaling, DFM improves over the baseline on most benchmarks, lowers expected calibration error (ECE) on pretrained fine-grained benchmarks, and degrades more gently than Mixup-CutMix, label smoothing, and the baseline under zero-shot structured MLP-channel pruning on CUB-200, FGVC-Aircraft, and CIFAR-100. Furthermore, after recovery fine-tuning under quantization and structured pruning without re-indexing existing database embeddings, DFM achieves $55.67\pm0.70\%$ mean un-reindexed top-1 retrieval accuracy ($67.00\pm0.79\%$ with 4-bit weights and 8-bit activations) across a 50/50 mixed database, preserving higher mean-centered cosine alignment (0.82) and lower cross-model bias ($34.54\pm0.80\%$) than standard regularizers. Finally, training DFM and Mixup-CutMix separately and averaging their predicted probabilities avoids the interference seen under joint training, outperforming both standalone models and joint training on all three tested benchmarks.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="目标检测/分割|多模态/VLM|视频理解|机器人视觉" style="border-left:4px solid #e74c3c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#e74c3c">目标检测/分割</span><span class="tag" style="background:#3498db">多模态/VLM</span><span class="tag" style="background:#e67e22">视频理解</span><span class="tag" style="background:#27ae60">机器人视觉</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.40796v2" target="_blank">ORIGIN-0: Embracing Action-Centric Physical AI Pretraining</a></h3>
+  <p  class="title-zh">ORIGIN-0: Embracing Action-Centric Physical AI Pretraining</p>
+  <p  class="authors">Zikang Zhou、Chantong Wang、Hongxin Chen、Liang Zhong、Yangxin Wu 等</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.40796v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.40796v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.40796v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">While multimodal large language models (MLLMs) have unlocked scaling in the digital world, the path toward physical intelligence remains fragmented across vision-language-action models, world-action models, and action-conditioned world models. Beneath this fragmentation lies a foundational question: what learning objective and architecture make Physical AI scalable? Just as language-centric next-token prediction underpins MLLMs, this research explores the same rationale for physical intelligence, i.e., action-centric learning. Through self-supervised next-latent prediction over physical interaction sequences while decoding actions alone without pixel generation, a self-contained objective unifies representation learning, world modeling, and policy pretraining in latent space---a paradigm we term Representation-Action-World (RAW) learning. Realizing this principle demands a physics-native architecture beyond the abstractions of Digital AI. We introduce World Transformer (WoT), a space-time-action backbone featuring native 4D modeling across arbitrary sensors, ViT-free multimodal latent fusion towards scalable encoding, and arbitrary-dimensional, variable-length action chunk generation for heterogeneous embodiments. Together, they give rise to ORIGIN-0, the first physics-native foundation model pretrained in a truly end-to-end regime---entirely from scratch, without knowledge distillation, and in a single stage---powered by a universal data engine unifying 28,000 hours of driving, manipulation, navigation, and egocentric data. At a compact 1B-parameter scale, ORIGIN-0 transfers seamlessly across autonomous driving and embodied applications. To our knowledge, it is the first end-to-end Joint-Embedding Predictive Architecture (JEPA) to achieve frontier performance on non-toy, multi-domain Physical AI benchmarks, establishing a shared foundation across diverse tasks and embodiments.</p>
+      <p class="abs-zh">While multimodal large language models (MLLMs) have unlocked scaling in the digital world, the path toward physical intelligence remains fragmented across vision-language-action models, world-action models, and action-conditioned world models. Beneath this fragmentation lies a foundational question: what learning objective and architecture make Physical AI scalable? Just as language-centric next-token prediction underpins MLLMs, this research explores the same rationale for physical intelligence, i.e., action-centric learning. Through self-supervised next-latent prediction over physical interaction sequences while decoding actions alone without pixel generation, a self-contained objective unifies representation learning, world modeling, and policy pretraining in latent space---a paradigm we term Representation-Action-World (RAW) learning. Realizing this principle demands a physics-native architecture beyond the abstractions of Digital AI. We introduce World Transformer (WoT), a space-time-action backbone featuring native 4D modeling across arbitrary sensors, ViT-free multimodal latent fusion towards scalable encoding, and arbitrary-dimensional, variable-length action chunk generation for heterogeneous embodiments. Together, they give rise to ORIGIN-0, the first physics-native foundation model pretrained in a truly end-to-end regime---entirely from scratch, without knowledge distillation, and in a single stage---powered by a universal data engine unifying 28,000 hours of driving, manipulation, navigation, and egocentric data. At a compact 1B-parameter scale, ORIGIN-0 transfers seamlessly across autonomous driving and embodied applications. To our knowledge, it is the first end-to-end Joint-Embedding Predictive Architecture (JEPA) to achieve frontier performance on non-toy, multi-domain Physical AI benchmarks, establishing a shared foundation across diverse tasks and embodiments.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="目标检测/分割|遥感" style="border-left:4px solid #e74c3c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#e74c3c">目标检测/分割</span><span class="tag" style="background:#f39c12">遥感</span></div>
+    <span class="pub-date">2026-12-23</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.39907v2" target="_blank">GeoTENET: When Plans Meet Evidence in Geospatial Agentic Reasoning</a></h3>
+  <p  class="title-zh">GeoTENET: When Plans Meet Evidence in Geospatial Agentic Reasoning</p>
+  <p  class="authors">Mohamed Atef Abouelhadid、Muhammad Akhtar Munir、Fahad Shahbaz Khan、Salman Khan</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.39907v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.39907v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.39907v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">Geospatial agents can execute valid tool calls yet answer the wrong question. Correcting these failures requires distinguishing errors in the intended workflow from errors in its execution. We introduce GeoTENET, a plan-execute-review framework that makes this distinction explicit. A planner specifies operations and their dependencies, while an executor grounds tool arguments in observations as they become available. A frozen reviewer compares the plan, selected tool results, and final answer against the question and visual evidence, directing re-execution for action-level errors or replanning for workflow-level failures. We train both roles on 14,538 paired examples reconstructed from OpenEarthAgent trajectories, using step references to keep plans independent of execution-derived values. We also upgrade OpenEarthAgent's perception tools to strengthen visual evidence. Controlled ablations show that review improves answer accuracy by 7.10 points with updated tools, while upgrading the tools adds 10.85 points with all three roles fixed. GeoTENET achieves the highest answer accuracy among compared agents on OpenEarthAgent, DORA, and Earth-Bench, transferring the same planner and executor adapters to both external benchmarks without further training.</p>
+      <p class="abs-zh">Geospatial agents can execute valid tool calls yet answer the wrong question. Correcting these failures requires distinguishing errors in the intended workflow from errors in its execution. We introduce GeoTENET, a plan-execute-review framework that makes this distinction explicit. A planner specifies operations and their dependencies, while an executor grounds tool arguments in observations as they become available. A frozen reviewer compares the plan, selected tool results, and final answer against the question and visual evidence, directing re-execution for action-level errors or replanning for workflow-level failures. We train both roles on 14,538 paired examples reconstructed from OpenEarthAgent trajectories, using step references to keep plans independent of execution-derived values. We also upgrade OpenEarthAgent's perception tools to strengthen visual evidence. Controlled ablations show that review improves answer accuracy by 7.10 points with updated tools, while upgrading the tools adds 10.85 points with all three roles fixed. GeoTENET achieves the highest answer accuracy among compared agents on OpenEarthAgent, DORA, and Earth-Bench, transferring the same planner and executor adapters to both external benchmarks without further training.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="目标检测/分割|多模态/VLM|3D视觉" style="border-left:4px solid #e74c3c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#e74c3c">目标检测/分割</span><span class="tag" style="background:#3498db">多模态/VLM</span><span class="tag" style="background:#1abc9c">3D视觉</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.40950v2" target="_blank">SIFT-4D: Learning Selective Transfer for Feed-forward 4D Reconstruction and Tracking in Real-world Videos</a></h3>
+  <p  class="title-zh">SIFT-4D: Learning Selective Transfer for Feed-forward 4D Reconstruction and Tracking in Real-world Videos</p>
+  <p  class="authors">Xunzhi Zheng、Dan Xu</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.40950v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.40950v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.40950v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">Robust 4D reconstruction and tracking are crucial for understanding the dynamic world. While recent feed-forward 4D models scale effectively on synthetic data, adapting them to real-world videos remains largely underexplored. Visual foundation models can provide rich and diverse pseudo-labels from real-world videos to complement training data; however, these labels are inherently noisy, redundant, and unevenly distributed across geometry and motion supervision. Thus, effectively transferring this real-world knowledge without causing imbalanced learning or capability degradation remains a critical challenge. We introduce SIFT-4D, a reinforcement learning framework for selective knowledge transfer from real-world videos. SIFT-4D combines motion-aware filtering and supervision with a lightweight policy that dynamically adjusts the contribution of real-world data during training. Guided by a validation-based reward, this policy closes the loop between model performance and data utilization, enabling the transfer process to adapt to the model's evolving learning needs. Compared to state-of-the-art methods, our approach reduces the end-point error (EPE) in world-coordinate tracking by 47.6% on real-world Stereo4D videos and 12.1% on WorldTrack, while also achieving competitive performance in camera pose estimation for dynamic scenes and 3D reconstruction of static scenes. The project page is available at https://zhengxunzhi.github.io/sift4d/.</p>
+      <p class="abs-zh">Robust 4D reconstruction and tracking are crucial for understanding the dynamic world. While recent feed-forward 4D models scale effectively on synthetic data, adapting them to real-world videos remains largely underexplored. Visual foundation models can provide rich and diverse pseudo-labels from real-world videos to complement training data; however, these labels are inherently noisy, redundant, and unevenly distributed across geometry and motion supervision. Thus, effectively transferring this real-world knowledge without causing imbalanced learning or capability degradation remains a critical challenge. We introduce SIFT-4D, a reinforcement learning framework for selective knowledge transfer from real-world videos. SIFT-4D combines motion-aware filtering and supervision with a lightweight policy that dynamically adjusts the contribution of real-world data during training. Guided by a validation-based reward, this policy closes the loop between model performance and data utilization, enabling the transfer process to adapt to the model's evolving learning needs. Compared to state-of-the-art methods, our approach reduces the end-point error (EPE) in world-coordinate tracking by 47.6% on real-world Stereo4D videos and 12.1% on WorldTrack, while also achieving competitive performance in camera pose estimation for dynamic scenes and 3D reconstruction of static scenes. The project page is available at https://zhengxunzhi.github.io/sift4d/.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="目标检测/分割|多模态/VLM|3D视觉|机器人视觉|医学图像" style="border-left:4px solid #e74c3c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#e74c3c">目标检测/分割</span><span class="tag" style="background:#3498db">多模态/VLM</span><span class="tag" style="background:#1abc9c">3D视觉</span><span class="tag" style="background:#27ae60">机器人视觉</span><span class="tag" style="background:#e91e63">医学图像</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.41372v2" target="_blank">Disease Foundation</a></h3>
+  <p  class="title-zh">Disease Foundation</p>
+  <p  class="authors">Pedro R. A. S. Bassi、Szymon Płotka、Wenxuan Li、Fabian Ozga、Ignacy Kolton 等</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.41372v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.41372v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.41372v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <a href="https://github.com/MrGiovanni/DiseaseFoundation" target="_blank" class="github-link">⭐ GitHub 开源</a>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">Vision-language models (VLMs) for medical imaging are predominantly trained to match images with radiology reports using contrastive learning. However, this objective encourages coarse image-text alignment, while diseases may occupy only a few voxels in a 3D CT scan and a few words in a report. As a result, VLMs often miss diseases. We argue that medical foundation models should instead learn fine-grained disease detection and localization, two core tasks of clinical imaging. We introduce Disease Foundation, a foundation model trained with a new pretraining method that learns disease detection and segmentation directly from radiology reports, without requiring scarce disease segmentation masks. Our new loss functions turn disease descriptions in reports into constraints on disease presence, location, and extent, providing scalable supervision for learning voxel-level alignment between 3D image features and disease language embeddings. Trained on up to 186k 3D CT scans and reports, Disease Foundation surpassed alternative foundation models in disease detection (direct inference) and downstream disease segmentation, classification, and report generation. Disease Foundation surpassed the best alternative foundation model, RADAR (trained on a dataset an order of magnitude bigger than ours), by +6% average AUC in detecting 113 diseases. These results establish Disease Foundation as a state-of-the-art foundation model for abdominal CT and support report-supervised disease segmentation as an effective alternative to standard contrastive pretraining. Open code and model weights: https://github.com/MrGiovanni/DiseaseFoundation</p>
+      <p class="abs-zh">Vision-language models (VLMs) for medical imaging are predominantly trained to match images with radiology reports using contrastive learning. However, this objective encourages coarse image-text alignment, while diseases may occupy only a few voxels in a 3D CT scan and a few words in a report. As a result, VLMs often miss diseases. We argue that medical foundation models should instead learn fine-grained disease detection and localization, two core tasks of clinical imaging. We introduce Disease Foundation, a foundation model trained with a new pretraining method that learns disease detection and segmentation directly from radiology reports, without requiring scarce disease segmentation masks. Our new loss functions turn disease descriptions in reports into constraints on disease presence, location, and extent, providing scalable supervision for learning voxel-level alignment between 3D image features and disease language embeddings. Trained on up to 186k 3D CT scans and reports, Disease Foundation surpassed alternative foundation models in disease detection (direct inference) and downstream disease segmentation, classification, and report generation. Disease Foundation surpassed the best alternative foundation model, RADAR (trained on a dataset an order of magnitude bigger than ours), by +6% average AUC in detecting 113 diseases. These results establish Disease Foundation as a state-of-the-art foundation model for abdominal CT and support report-supervised disease segmentation as an effective alternative to standard contrastive pretraining. Open code and model weights: https://github.com/MrGiovanni/DiseaseFoundation</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="3D视觉" style="border-left:4px solid #1abc9c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#1abc9c">3D视觉</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.40857v2" target="_blank">Adaptive Multi-Primitive Splatting for 3D Scene Reconstruction</a></h3>
+  <p  class="title-zh">Adaptive Multi-Primitive Splatting for 3D Scene Reconstruction</p>
+  <p  class="authors">Stanley Edward、Alejandro Amat、Albert Mosella-Montoro、Francisco Vicente Carrasco、Fernando De la Torre 等</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.40857v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.40857v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.40857v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">3D Gaussian Splatting (3DGS) enables real-time novel view synthesis with high fidelity, but existing methods commit to a single primitive type uniformly across the scene, paying its representational cost everywhere regardless of whether local content warrants it. We introduce Adaptive Multi-Primitive Splatting (AMPS), a framework to adaptively reassign splatting primitives across heterogeneous types during training within a unified system. AMPS assigns primitives based on local geometry and appearance, guided by scene-specific signals including specular, depth, visibility, and edge information. Our unified rasterizer renders all primitive types in a single pass, along with heterogeneous densification and an adaptive budget for capacity allocation. We evaluate AMPS using Gaussian, Beta, and Triangle primitives across diverse indoor and outdoor scenes, matching or exceeding state-of-the-art baselines in reconstruction quality with fewer primitives. These results suggest that adaptive heterogeneous composition is primarily a capacity-efficiency mechanism: routing primitives to where they are cost-effective outperforms committing to any single type globally. The project page: https://humansensinglab.github.io/amps/</p>
+      <p class="abs-zh">3D Gaussian Splatting (3DGS) enables real-time novel view synthesis with high fidelity, but existing methods commit to a single primitive type uniformly across the scene, paying its representational cost everywhere regardless of whether local content warrants it. We introduce Adaptive Multi-Primitive Splatting (AMPS), a framework to adaptively reassign splatting primitives across heterogeneous types during training within a unified system. AMPS assigns primitives based on local geometry and appearance, guided by scene-specific signals including specular, depth, visibility, and edge information. Our unified rasterizer renders all primitive types in a single pass, along with heterogeneous densification and an adaptive budget for capacity allocation. We evaluate AMPS using Gaussian, Beta, and Triangle primitives across diverse indoor and outdoor scenes, matching or exceeding state-of-the-art baselines in reconstruction quality with fewer primitives. These results suggest that adaptive heterogeneous composition is primarily a capacity-efficiency mechanism: routing primitives to where they are cost-effective outperforms committing to any single type globally. The project page: https://humansensinglab.github.io/amps/</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="多模态/VLM|生成模型/扩散" style="border-left:4px solid #3498db">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#3498db">多模态/VLM</span><span class="tag" style="background:#9b59b6">生成模型/扩散</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.40750v2" target="_blank">UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs</a></h3>
+  <p  class="title-zh">UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs</p>
+  <p  class="authors">Zihao He、Songhua Liu</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.40750v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.40750v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.40750v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space $O(N)$ latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space $\mathcal{U}$ from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backbone storage $3.14\times$ (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by $+7.59$ dB. It speeds video up to $4.12\times$ on NPU (and across all 3D routes on A800) with native compositing.</p>
+      <p class="abs-zh">Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space $O(N)$ latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space $\mathcal{U}$ from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backbone storage $3.14\times$ (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by $+7.59$ dB. It speeds video up to $4.12\times$ on NPU (and across all 3D routes on A800) with native compositing.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="目标检测/分割" style="border-left:4px solid #e74c3c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#e74c3c">目标检测/分割</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.40712v2" target="_blank">Beyond Ranking: How Score Spacing Shapes Visual Token Pruning</a></h3>
+  <p  class="title-zh">Beyond Ranking: How Score Spacing Shapes Visual Token Pruning</p>
+  <p  class="authors">Wujie Sun、Can Wang、Defang Chen</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.40712v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.40712v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.40712v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <a href="https://github.com/zju-SWJ/ScoreSpacing" target="_blank" class="github-link">⭐ GitHub 开源</a>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">Visual token pruning increasingly relies on selection rules that balance token importance scores against visual diversity. We show that changing only the spacing between these scores, while preserving their ranking, can alter which tokens are retained and even reverse which rule performs better. We analyze two representative selection rules, determinantal point processes (DPP) and maximal marginal relevance (MMR). Because DPP relies on score ratios while MMR relies on differences, the same spacing change can shift them in opposite directions. Across five models, three benchmarks, and two pruning budgets, switching from standard Min-Max to rank-based spacing replaces an average of 15-29% of DPP's retained tokens and 50-54% of MMR's. The performance gap between DPP and MMR changes significantly in seven of ten model-budget settings, with reversals observed in both directions. At both budgets, changing score spacing produces a larger mean absolute change in downstream performance than switching between the two rules. Score spacing is therefore not an incidental default and should be treated explicitly alongside the selection rule when designing or evaluating diversity-aware pruning methods. Code is available at https://github.com/zju-SWJ/ScoreSpacing.</p>
+      <p class="abs-zh">Visual token pruning increasingly relies on selection rules that balance token importance scores against visual diversity. We show that changing only the spacing between these scores, while preserving their ranking, can alter which tokens are retained and even reverse which rule performs better. We analyze two representative selection rules, determinantal point processes (DPP) and maximal marginal relevance (MMR). Because DPP relies on score ratios while MMR relies on differences, the same spacing change can shift them in opposite directions. Across five models, three benchmarks, and two pruning budgets, switching from standard Min-Max to rank-based spacing replaces an average of 15-29% of DPP's retained tokens and 50-54% of MMR's. The performance gap between DPP and MMR changes significantly in seven of ten model-budget settings, with reversals observed in both directions. At both budgets, changing score spacing produces a larger mean absolute change in downstream performance than switching between the two rules. Score spacing is therefore not an incidental default and should be treated explicitly alongside the selection rule when designing or evaluating diversity-aware pruning methods. Code is available at https://github.com/zju-SWJ/ScoreSpacing.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="多模态/VLM" style="border-left:4px solid #3498db">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#3498db">多模态/VLM</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.40649v2" target="_blank">QSPrompt: Quotient-Spectral Soft Prompt for Jailbreak Defense in Vision-Language Models</a></h3>
+  <p  class="title-zh">QSPrompt: Quotient-Spectral Soft Prompt for Jailbreak Defense in Vision-Language Models</p>
+  <p  class="authors">Ziyang Dou、Ao Liu、Linjing Li、Haoran Ou、Beibei Li 等</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.40649v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.40649v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.40649v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">In this work, we study inference-time jailbreak defense against multimodal attacks on vision-language models (VLMs). Existing defenses often estimate jailbreak risk directly in the raw hidden space or subspaces derived from it, and then apply fixed interventions. Such designs have two limitations. First, the representation spaces retain residual benign task semantics that may interfere with risk estimation. Second, fixed interventions often fail to adapt to input-specific risk while preserving benign utility. To address these limitations, we propose QSPrompt, a lightweight safety alignment method that maps a quotient-spectral risk profile to adaptive soft prompts. QSPrompt has two components. Quotient-Spectral Risk Estimation factors out dominant benign multimodal variation through a quotient residual representative and constructs a quotient-spectral risk profile. The Risk-Adaptive Soft Prompt Generator then maps this profile to input-specific soft prompts. To train the generator, we propose Safety Completion Distillation (SCD), which mitigates generic short refusals under inference-time intervention and encourages complete safe responses grounded in the input content. During inference, the trained generator produces adaptive soft prompts to defend against jailbreak attacks. Experiments across three VLM backbones demonstrate that QSPrompt effectively resists diverse multimodal jailbreak attacks while preserving benign utility and maintaining moderate inference overhead.</p>
+      <p class="abs-zh">In this work, we study inference-time jailbreak defense against multimodal attacks on vision-language models (VLMs). Existing defenses often estimate jailbreak risk directly in the raw hidden space or subspaces derived from it, and then apply fixed interventions. Such designs have two limitations. First, the representation spaces retain residual benign task semantics that may interfere with risk estimation. Second, fixed interventions often fail to adapt to input-specific risk while preserving benign utility. To address these limitations, we propose QSPrompt, a lightweight safety alignment method that maps a quotient-spectral risk profile to adaptive soft prompts. QSPrompt has two components. Quotient-Spectral Risk Estimation factors out dominant benign multimodal variation through a quotient residual representative and constructs a quotient-spectral risk profile. The Risk-Adaptive Soft Prompt Generator then maps this profile to input-specific soft prompts. To train the generator, we propose Safety Completion Distillation (SCD), which mitigates generic short refusals under inference-time intervention and encourages complete safe responses grounded in the input content. During inference, the trained generator produces adaptive soft prompts to defend against jailbreak attacks. Experiments across three VLM backbones demonstrate that QSPrompt effectively resists diverse multimodal jailbreak attacks while preserving benign utility and maintaining moderate inference overhead.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="目标检测/分割|多模态/VLM|生成模型/扩散|机器人视觉" style="border-left:4px solid #e74c3c">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#e74c3c">目标检测/分割</span><span class="tag" style="background:#3498db">多模态/VLM</span><span class="tag" style="background:#9b59b6">生成模型/扩散</span><span class="tag" style="background:#27ae60">机器人视觉</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.41437v2" target="_blank">RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents</a></h3>
+  <p  class="title-zh">RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents</p>
+  <p  class="authors">Zhexuan Xu、Yuchen Yan、Zuojun Li、Ke Cheng、Changwei Peng 等</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.41437v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.41437v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.41437v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">Online reinforcement learning (RL) enables robot-use agents (RUAs) to learn manipulation without teacher demonstrations. Efforts to scale such learning mostly expand tasks within a single simulator, yet thousands of tasks can still share one simulator's model of the physical world. Training across heterogeneous simulators varies appearance, dynamics, and embodiment, complicating exploration and training, but strengthening generalization. We introduce RUA-R1, a generalist RUA trained from Qwen3.8-27B via online RL alone across 13,890 scenarios spanning seven simulators, five simulation stacks, and ten robot embodiments. RUA-Harness enables cross-embodiment exploration via 3D geometric perception, action chunking, and a shared coordinate frame; DAGPO (Decoupled Asynchronous Group Policy Optimization) stabilizes multi-turn asynchronous RL while balancing cross-simulator and frontier sampling; and RUA-Infra provides a scalable RL infrastructure sustaining high-throughput training under a $20\times$ episode-duration skew. We find that simulator diversity changes how physical generalization scales with experience: diversifying simulators improves target-domain sample efficiency, cuts single-domain OOD drops, and strengthens closed-loop error recovery, while progressive domain and frontier expansion overcomes fixed-pool saturation. Across nine simulation benchmarks, RUA-R1 achieves a 57.3% average (+37.6 percentage points over Qwen3.8-27B and +13.8 over Lento 1.0), reaching 89.0% on LIBERO and 83.8% on zero-shot LIBERO-PRO while preserving general multimodal, math, and coding capabilities. RUA-R1 deploys zero-shot across four single- and dual-arm physical robot platforms, matching GPT-6 Astra in task success (82.0% vs. 80.0%) with a $3.0\times$--$5.6\times$ end-to-end speedup.</p>
+      <p class="abs-zh">Online reinforcement learning (RL) enables robot-use agents (RUAs) to learn manipulation without teacher demonstrations. Efforts to scale such learning mostly expand tasks within a single simulator, yet thousands of tasks can still share one simulator's model of the physical world. Training across heterogeneous simulators varies appearance, dynamics, and embodiment, complicating exploration and training, but strengthening generalization. We introduce RUA-R1, a generalist RUA trained from Qwen3.8-27B via online RL alone across 13,890 scenarios spanning seven simulators, five simulation stacks, and ten robot embodiments. RUA-Harness enables cross-embodiment exploration via 3D geometric perception, action chunking, and a shared coordinate frame; DAGPO (Decoupled Asynchronous Group Policy Optimization) stabilizes multi-turn asynchronous RL while balancing cross-simulator and frontier sampling; and RUA-Infra provides a scalable RL infrastructure sustaining high-throughput training under a $20\times$ episode-duration skew. We find that simulator diversity changes how physical generalization scales with experience: diversifying simulators improves target-domain sample efficiency, cuts single-domain OOD drops, and strengthens closed-loop error recovery, while progressive domain and frontier expansion overcomes fixed-pool saturation. Across nine simulation benchmarks, RUA-R1 achieves a 57.3% average (+37.6 percentage points over Qwen3.8-27B and +13.8 over Lento 1.0), reaching 89.0% on LIBERO and 83.8% on zero-shot LIBERO-PRO while preserving general multimodal, math, and coding capabilities. RUA-R1 deploys zero-shot across four single- and dual-arm physical robot platforms, matching GPT-6 Astra in task success (82.0% vs. 80.0%) with a $3.0\times$--$5.6\times$ end-to-end speedup.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-cats="机器人视觉" style="border-left:4px solid #27ae60">
+  <div class="card-head">
+    <div class="tags"><span class="tag" style="background:#27ae60">机器人视觉</span></div>
+    <span class="pub-date">2026-12-24</span>
+  </div>
+  <h3 class="title-en"><a href="https://arxiv.org/abs/2612.40699v2" target="_blank">LitchiCore: A Task-Oriented Physics Engine for Real-to-Sim-to-Real Robot Learning</a></h3>
+  <p  class="title-zh">LitchiCore: A Task-Oriented Physics Engine for Real-to-Sim-to-Real Robot Learning</p>
+  <p  class="authors">Jiankun Zhong、Kexu Li、Tianyu Xin、Wanqi Zhong、Jiakang Jin 等</p>
+  <div class="actions">
+    <a href="https://arxiv.org/abs/2612.40699v2" target="_blank" class="btn btn-abs">论文页面</a>
+    <a href="https://arxiv.org/pdf/2612.40699v2"   target="_blank" class="btn btn-pdf">PDF</a>
+    <a href="https://ar5iv.labs.arxiv.org/html/2612.40699v2"       target="_blank" class="btn btn-html">HTML 版本</a>
+    <span class="no-github">暂无开源</span>
+  </div>
+  <div class="abs-wrap">
+    <button class="toggle" onclick="toggle(this)">展开摘要 ▾</button>
+    <div class="abs-body" hidden>
+      <p class="abs-en">Simulation is to physical AI what a coding environment is to software agents: the place where ideas are run, tested, and improved. Its value depends on whether what a robot learns in simulation still works on real hardware, and that depends on whether the simulator captures the physics and sensing each task relies on. We present LitchiCore, the engine and development harness behind the Litchi simulators, built on two ideas. First, physics is task-oriented: for each task, we identify the physical mechanisms it requires, reuse the solvers that already model them, and add only what is missing. Second, every model is grounded in a real-to-sim-to-real loop: human demonstrations and sensor recordings calibrate the scene, contact, and sensor models; policies trained in simulation are tested on hardware; and the gaps they expose guide the next round of modeling. LitchiHarness records each step, so every result can be traced and reproduced. As the solver library grew across 75 tasks, the share of tasks that needed a new solver fell from 68% to 24%, and policies trained in LitchiCore succeeded in 99 of 120 held-out hardware trials across six tasks. LitchiCore is an early foundation we are opening to the community, so the physics library can grow with every new task.</p>
+      <p class="abs-zh">Simulation is to physical AI what a coding environment is to software agents: the place where ideas are run, tested, and improved. Its value depends on whether what a robot learns in simulation still works on real hardware, and that depends on whether the simulator captures the physics and sensing each task relies on. We present LitchiCore, the engine and development harness behind the Litchi simulators, built on two ideas. First, physics is task-oriented: for each task, we identify the physical mechanisms it requires, reuse the solvers that already model them, and add only what is missing. Second, every model is grounded in a real-to-sim-to-real loop: human demonstrations and sensor recordings calibrate the scene, contact, and sensor models; policies trained in simulation are tested on hardware; and the gaps they expose guide the next round of modeling. LitchiHarness records each step, so every result can be traced and reproduced. As the solver library grew across 75 tasks, the share of tasks that needed a new solver fell from 68% to 24%, and policies trained in LitchiCore succeeded in 99 of 120 held-out hardware trials across six tasks. LitchiCore is an early foundation we are opening to the community, so the physics library can grow with every new task.</p>
+    </div>
+  </div>
+</div></div>
+  <div class="no-result" id="empty" style="display:none">没有找到匹配的论文</div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   地球 + 卫星背景动画
+═══════════════════════════════════════════ */
+(function(){
+  var cv=document.getElementById('bg');
+  if(!cv)return;
+  var ctx=cv.getContext('2d');
+  var W,H,ER,ECX,ECY;
+
+  function resize(){
+    W=cv.width=innerWidth; H=cv.height=innerHeight;
+    ER=Math.min(W,H)*0.30;
+    ECX=W*0.58; ECY=H*0.50;
+  }
+  resize(); window.addEventListener('resize',resize);
+
+  /* 星场 */
+  var stars=[];
+  for(var i=0;i<200;i++) stars.push({
+    x:Math.random(),y:Math.random(),
+    r:Math.random()*1.4+0.3,
+    a:Math.random()*0.75+0.15,
+    da:(Math.random()-0.5)*0.009
+  });
+
+  /* 卫星定义：轨道相对地球半径的倍数，倾角，初始角，颜色 */
+  var sats=[
+    {ang:0.0, spd:0.0055, rm:1.42, tilt:-28, r:9, col:'#38b6ff', bcol:'rgba(56,182,255,'},
+    {ang:2.2, spd:-0.004, rm:1.72, tilt: 40, r:7, col:'#ff9a42', bcol:'rgba(255,154,66,'},
+    {ang:4.1, spd:0.003,  rm:2.05, tilt: 10, r:8, col:'#34d399', bcol:'rgba(52,211,153,'},
+  ];
+
+  var eRot=0; /* 地球自转角 */
+
+  /* ── 绘制地球 ── */
+  function drawEarth(){
+    eRot+=0.0008;
+    var r=ER,cx=ECX,cy=ECY,toR=Math.PI/180;
+
+    /* 大气外晕（更亮、更大） */
+    var atm=ctx.createRadialGradient(cx,cy,r*0.85,cx,cy,r*1.28);
+    atm.addColorStop(0,'rgba(72,168,255,0.16)');
+    atm.addColorStop(0.5,'rgba(40,128,230,0.07)');
+    atm.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.beginPath();ctx.arc(cx,cy,r*1.28,0,Math.PI*2);ctx.fillStyle=atm;ctx.fill();
+
+    /* 海洋（明亮蓝色） */
+    var ocean=ctx.createRadialGradient(cx-r*0.22,cy-r*0.18,0,cx,cy,r);
+    ocean.addColorStop(0,'#1e90e0');
+    ocean.addColorStop(0.45,'#1460b5');
+    ocean.addColorStop(0.80,'#0c3d88');
+    ocean.addColorStop(1,'#081f50');
+    ctx.save();
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=ocean;ctx.fill();ctx.clip();
+
+    /* 大陆 - 球面正射投影（经纬度真实位置） */
+    var lands=[
+      [48,-100,75,42,'rgba(55,145,78,0.90)'],
+      [-12,-54,42,52,'rgba(40,128,65,0.90)'],
+      [50,10,46,32,'rgba(62,152,82,0.88)'],
+      [5,22,52,66,'rgba(46,132,68,0.90)'],
+      [38,88,96,50,'rgba(50,138,72,0.86)'],
+      [-24,134,38,30,'rgba(152,108,50,0.82)'],
+      [-82,0,180,8,'rgba(215,232,248,0.52)'],
+      [73,-42,36,20,'rgba(198,218,238,0.52)'],
+    ];
+    lands.sort(function(a,b){
+      return Math.cos(a[0]*toR)*Math.cos(a[1]*toR+eRot)
+            -Math.cos(b[0]*toR)*Math.cos(b[1]*toR+eRot);
+    });
+    lands.forEach(function(c){
+      var latR=c[0]*toR,lonE=c[1]*toR+eRot;
+      var dep=Math.cos(latR)*Math.cos(lonE);
+      if(dep<-0.15)return;
+      var sx=cx+r*Math.cos(latR)*Math.sin(lonE);
+      var sy=cy-r*Math.sin(latR);
+      var sxW=r*Math.cos(latR)*(c[2]/2*toR)*Math.max(0.05,Math.abs(Math.cos(lonE)));
+      var syH=r*(c[3]/2*toR)*Math.cos(latR);
+      var fade=Math.min(1,(dep+0.15)*3.5);
+      ctx.save();ctx.globalAlpha=fade;ctx.translate(sx,sy);
+      ctx.beginPath();ctx.ellipse(0,0,Math.max(2,sxW),Math.max(2,syH),0,0,Math.PI*2);
+      ctx.fillStyle=c[4];ctx.fill();ctx.globalAlpha=1;ctx.restore();
+    });
+
+    /* 经纬线 */
+    ctx.strokeStyle='rgba(140,210,255,0.16)';ctx.lineWidth=0.65;
+    [-60,-30,0,30,60].forEach(function(d){
+      var lr=d*toR,ylat=cy-r*Math.sin(lr),xlat=r*Math.cos(lr);
+      ctx.beginPath();ctx.moveTo(cx-xlat,ylat);ctx.lineTo(cx+xlat,ylat);ctx.stroke();
+    });
+    for(var li=0;li<7;li++){
+      var lonM=(li/7)*Math.PI+eRot*0.1;
+      var xm=Math.abs(Math.sin(lonM))*r;
+      if(xm<r*0.05)continue;
+      ctx.save();ctx.translate(cx,cy);
+      ctx.beginPath();ctx.ellipse(0,0,xm,r,0,-Math.PI/2,Math.PI/2);
+      ctx.stroke();ctx.restore();
+    }
+
+    /* 云层 */
+    var cR=eRot*0.55;
+    [[0.10,-0.24,0.26,0.055],[-0.22,0.08,0.22,0.048],[0.25,0.12,0.19,0.042],
+     [-0.06,-0.06,0.15,0.040],[0.04,0.30,0.18,0.045]
+    ].forEach(function(cl,i){
+      ctx.save();ctx.translate(cx+cl[0]*r,cy+cl[1]*r);ctx.rotate(cR+i*1.2);
+      ctx.beginPath();ctx.ellipse(0,0,cl[2]*r,cl[3]*r,0,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,255,255,0.16)';ctx.fill();ctx.restore();
+    });
+
+    ctx.restore();
+
+    /* 夜侧阴影（稍浅） */
+    ctx.save();
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
+    var shd=ctx.createLinearGradient(cx+r*0.06,cy,cx+r*0.88,cy);
+    shd.addColorStop(0,'rgba(0,0,0,0)');
+    shd.addColorStop(0.58,'rgba(0,5,22,0.52)');
+    shd.addColorStop(1,'rgba(0,2,14,0.76)');
+    ctx.fillStyle=shd;ctx.fillRect(cx-r,cy-r,r*2,r*2);ctx.restore();
+
+    /* 大气边缘光（更亮） */
+    var rim=ctx.createRadialGradient(cx,cy,r*0.84,cx,cy,r*1.06);
+    rim.addColorStop(0,'rgba(60,150,255,0)');
+    rim.addColorStop(0.55,'rgba(75,172,255,0.18)');
+    rim.addColorStop(0.82,'rgba(118,200,255,0.30)');
+    rim.addColorStop(1,'rgba(165,222,255,0.05)');
+    ctx.beginPath();ctx.arc(cx,cy,r*1.06,0,Math.PI*2);ctx.fillStyle=rim;ctx.fill();
+
+    /* 高光（更亮） */
+    var spec=ctx.createRadialGradient(cx-r*0.33,cy-r*0.30,0,cx-r*0.12,cy-r*0.10,r*0.70);
+    spec.addColorStop(0,'rgba(255,255,255,0.30)');
+    spec.addColorStop(0.38,'rgba(255,255,255,0.07)');
+    spec.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=spec;ctx.fill();
+  }
+
+  /* ── 绘制单颗卫星（含太阳能板）── */
+  function drawSat(wx,wy,sz,col,bcol,velAng){
+    /* 扫描光束（朝向地球） */
+    var toEx=ECX-wx, toEy=ECY-wy;
+    var beamLen=Math.sqrt(toEx*toEx+toEy*toEy)*0.55;
+    var ba=Math.atan2(toEy,toEx);
+    var hw=0.22; /* 半角 */
+    ctx.save();
+    ctx.translate(wx,wy); ctx.rotate(ba);
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.lineTo(beamLen*Math.cos(hw), beamLen*Math.sin(hw));
+    ctx.lineTo(beamLen*Math.cos(-hw),beamLen*Math.sin(-hw));
+    ctx.closePath();
+    var bg2=ctx.createLinearGradient(0,0,beamLen,0);
+    bg2.addColorStop(0,bcol+'0.18)');
+    bg2.addColorStop(1,bcol+'0)');
+    ctx.fillStyle=bg2; ctx.fill();
+    ctx.restore();
+
+    /* 卫星本体 */
+    ctx.save();
+    ctx.translate(wx,wy); ctx.rotate(velAng);
+    var pw=sz*2.6, ph=sz*0.5;
+    /* 太阳能板 */
+    ctx.fillStyle=bcol+'0.55)';
+    ctx.fillRect(-sz/2-pw,-ph/2,pw,ph);
+    ctx.fillRect(sz/2,    -ph/2,pw,ph);
+    /* 板格线 */
+    ctx.strokeStyle=bcol+'0.3)'; ctx.lineWidth=0.6;
+    for(var gi=1;gi<3;gi++){
+      ctx.beginPath();
+      ctx.moveTo(-sz/2-pw+gi*pw/3,-ph/2);
+      ctx.lineTo(-sz/2-pw+gi*pw/3, ph/2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(sz/2+gi*pw/3,-ph/2);
+      ctx.lineTo(sz/2+gi*pw/3, ph/2); ctx.stroke();
+    }
+    /* 主体 */
+    ctx.fillStyle=col;
+    ctx.fillRect(-sz/2,-sz/2,sz,sz);
+    /* 天线 */
+    ctx.strokeStyle=bcol+'0.8)'; ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.moveTo(0,-sz/2); ctx.lineTo(0,-sz*1.8); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,-sz*1.8,1.5,0,Math.PI*2);
+    ctx.fillStyle=col; ctx.fill();
+    ctx.restore();
+
+    /* 卫星光晕 */
+    var g=ctx.createRadialGradient(wx,wy,0,wx,wy,sz*4.5);
+    g.addColorStop(0,bcol+'0.45)');
+    g.addColorStop(1,bcol+'0)');
+    ctx.beginPath(); ctx.arc(wx,wy,sz*4.5,0,Math.PI*2);
+    ctx.fillStyle=g; ctx.fill();
+  }
+
+  /* ── 绘制所有卫星 ── */
+  function drawSatellites(){
+    sats.forEach(function(s){
+      s.ang+=s.spd;
+      var orx=ER*s.rm, ory=orx*0.34;
+      var tiltR=s.tilt*Math.PI/180;
+
+      /* 轨道路径 */
+      ctx.save();
+      ctx.translate(ECX,ECY); ctx.rotate(tiltR);
+      ctx.beginPath(); ctx.ellipse(0,0,orx,ory,0,0,Math.PI*2);
+      ctx.strokeStyle=s.bcol+'0.13)'; ctx.lineWidth=1.2;
+      ctx.setLineDash([4,6]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+
+      /* 卫星世界坐标 */
+      var lx=Math.cos(s.ang)*orx, ly=Math.sin(s.ang)*ory;
+      var cosT=Math.cos(tiltR), sinT=Math.sin(tiltR);
+      var wx=ECX+lx*cosT-ly*sinT;
+      var wy=ECY+lx*sinT+ly*cosT;
+      var velAng=Math.atan2(
+        (-Math.sin(s.ang)*ory)*cosT+( Math.cos(s.ang)*orx)*sinT,
+        (-Math.sin(s.ang)*ory)*(-sinT)+( Math.cos(s.ang)*orx)*cosT
+      );
+      drawSat(wx,wy,s.r,s.col,s.bcol,velAng);
+    });
+  }
+
+  /* ── 主循环 ── */
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    /* 星场 */
+    stars.forEach(function(s){
+      s.a+=s.da; if(s.a>0.88||s.a<0.1) s.da*=-1;
+      ctx.beginPath(); ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(200,215,255,'+s.a+')'; ctx.fill();
+    });
+    drawEarth();
+    drawSatellites();
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ── 筛选 & 搜索 ── */
+var curFilter='all',curSearch='';
+function filterBy(cat,btn){
+  curFilter=cat;
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active'); apply();
+}
+function onSearch(q){curSearch=q.trim().toLowerCase(); apply();}
+function apply(){
+  var cards=document.querySelectorAll('.card'),shown=0;
+  cards.forEach(function(c){
+    var matchCat=curFilter==='all'||c.dataset.cats.split('|').indexOf(curFilter)>=0;
+    var t=c.querySelector('.title-en').textContent.toLowerCase()
+         +c.querySelector('.title-zh').textContent.toLowerCase();
+    var show=matchCat&&(!curSearch||t.indexOf(curSearch)>=0);
+    c.style.display=show?'':'none'; if(show)shown++;
+  });
+  document.getElementById('cnt').textContent='显示 '+shown+' 篇论文';
+  document.getElementById('empty').style.display=shown?'none':'block';
+}
+function toggle(btn){
+  var body=btn.nextElementSibling,open=!body.hidden;
+  body.hidden=open; btn.textContent=open?'展开摘要 ▾':'收起摘要 ▴';
+}
+</script>
+</body>
+</html>
